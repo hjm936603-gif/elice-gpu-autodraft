@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="460.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">이틀 동안 한 일</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">2026년 12월 21일 10:00부터 22일 12:36까지 (한국 시간)</text>
+<line x1="125.0" y1="230.0" x2="1476.0" y2="230.0" stroke="#c4c9d0" stroke-width="6"/>
+<circle cx="125.0" cy="230.0" r="15" fill="#7a4fc4" stroke="#fff" stroke-width="2.5"/>
+<text x="125.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">21일 10:00</text>
+<text x="125.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">엘리스 접속</text>
+<text x="125.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">설치 오류 등</text>
+<text x="125.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">문제 9건 해결</text>
+<circle cx="318.0" cy="230.0" r="15" fill="#7a4fc4" stroke="#fff" stroke-width="2.5"/>
+<text x="318.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">21일 11:11</text>
+<text x="318.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">4B·8B 동시 학습</text>
+<text x="318.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">GPU 2장에</text>
+<text x="318.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">한 모델씩</text>
+<circle cx="511.0" cy="230.0" r="15" fill="#7a4fc4" stroke="#fff" stroke-width="2.5"/>
+<text x="511.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">21일 13:12</text>
+<text x="511.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">8B 멈춤</text>
+<text x="511.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">느린 8B 대신</text>
+<text x="511.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">2B를 빠르게 반복</text>
+<circle cx="704.0" cy="230.0" r="15" fill="#7a4fc4" stroke="#fff" stroke-width="2.5"/>
+<text x="704.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">21일 밤</text>
+<text x="704.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">자료 보강</text>
+<text x="704.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">복제 조각을 빼고</text>
+<text x="704.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">팀 도면 추가</text>
+<circle cx="897.0" cy="230.0" r="15" fill="#0b8a5f" stroke="#fff" stroke-width="2.5"/>
+<text x="897.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">22일 04:40</text>
+<text x="897.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">1차 본 학습 결과</text>
+<text x="897.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">팀 도면 점수가</text>
+<text x="897.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">크게 오름</text>
+<circle cx="1090.0" cy="230.0" r="15" fill="#7a4fc4" stroke="#fff" stroke-width="2.5"/>
+<text x="1090.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">22일 10:33</text>
+<text x="1090.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">2차 학습 불합격</text>
+<text x="1090.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">채택하지 않고</text>
+<text x="1090.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">1차 모델 유지</text>
+<circle cx="1283.0" cy="230.0" r="15" fill="#0b8a5f" stroke="#fff" stroke-width="2.5"/>
+<text x="1283.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">22일 11:10</text>
+<text x="1283.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">최종 시험</text>
+<text x="1283.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">4B 78.5%</text>
+<text x="1283.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">2B 86.0%</text>
+<circle cx="1476.0" cy="230.0" r="15" fill="#0b8a5f" stroke="#fff" stroke-width="2.5"/>
+<text x="1476.0" y="182.0" font-size="20" fill="#5b6470" text-anchor="middle" font-weight="700">22일 12:36</text>
+<text x="1476.0" y="292.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">프로그램에 반영</text>
+<text x="1476.0" y="326.0" font-size="18" fill="#5b6470" text-anchor="middle">골라서 쓸 수</text>
+<text x="1476.0" y="353.0" font-size="18" fill="#5b6470" text-anchor="middle">있게 넣음</text>
+<circle cx="70.0" cy="420.0" r="10" fill="#0b8a5f" stroke="#fff" stroke-width="2.5"/>
+<text x="90.0" y="427.0" font-size="18" fill="#5b6470" text-anchor="start">점수가 오르거나 결과를 확정한 때</text></svg>

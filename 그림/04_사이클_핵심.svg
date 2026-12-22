@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">학습을 거듭할수록 일반 도면 점수가 어떻게 바뀌었나</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">일반 도면 F1 (val_clean 507조각) · 갈래마다 대표 지점만 골랐다. 전체 지점은 상세 차트에 있다</text>
+<line x1="110.0" y1="600.0" x2="1290.0" y2="600.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="606.0" font-size="16" fill="#5b6470" text-anchor="end">20</text>
+<line x1="110.0" y1="535.7" x2="1290.0" y2="535.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="541.7" font-size="16" fill="#5b6470" text-anchor="end">30</text>
+<line x1="110.0" y1="471.4" x2="1290.0" y2="471.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="477.4" font-size="16" fill="#5b6470" text-anchor="end">40</text>
+<line x1="110.0" y1="407.1" x2="1290.0" y2="407.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="413.1" font-size="16" fill="#5b6470" text-anchor="end">50</text>
+<line x1="110.0" y1="342.9" x2="1290.0" y2="342.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="348.9" font-size="16" fill="#5b6470" text-anchor="end">60</text>
+<line x1="110.0" y1="278.6" x2="1290.0" y2="278.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="284.6" font-size="16" fill="#5b6470" text-anchor="end">70</text>
+<line x1="110.0" y1="214.3" x2="1290.0" y2="214.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="220.3" font-size="16" fill="#5b6470" text-anchor="end">80</text>
+<line x1="110.0" y1="150.0" x2="1290.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="156.0" font-size="16" fill="#5b6470" text-anchor="end">90</text>
+<text x="185.0" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">학습 전</text>
+<text x="369.2" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">1사이클</text>
+<text x="553.3" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">2사이클</text>
+<text x="737.5" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">3사이클</text>
+<text x="921.7" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">4사이클</text>
+<text x="1105.8" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">5사이클</text>
+<text x="1290.0" y="630.0" font-size="17" fill="#5b6470" text-anchor="middle">6사이클</text>
+<line x1="185.0" y1="484.3" x2="341.5" y2="287.6" stroke="#00a383" stroke-width="3.5"/>
+<circle cx="185.0" cy="484.3" r="8" fill="#00a383" stroke="#fff" stroke-width="2.5"/>
+<text x="169.0" y="491.3" font-size="19" fill="#1f2328" text-anchor="end" font-weight="700">38.0</text>
+<circle cx="341.5" cy="287.6" r="8" fill="#00a383" stroke="#fff" stroke-width="2.5"/>
+<text x="341.5" y="269.6" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">68.6</text>
+<line x1="185.0" y1="544.7" x2="415.2" y2="297.9" stroke="#f47230" stroke-width="3.5"/>
+<line x1="415.2" y1="297.9" x2="606.7" y2="225.2" stroke="#f47230" stroke-width="3.5"/>
+<line x1="606.7" y1="225.2" x2="789.1" y2="223.9" stroke="#f47230" stroke-width="3.5"/>
+<line x1="789.1" y1="223.9" x2="973.2" y2="213.0" stroke="#f47230" stroke-width="3.5"/>
+<line x1="973.2" y1="213.0" x2="1111.4" y2="227.8" stroke="#f47230" stroke-width="3.5"/>
+<circle cx="185.0" cy="544.7" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="169.0" y="548.7" font-size="19" fill="#1f2328" text-anchor="end" font-weight="700">28.6</text>
+<circle cx="415.2" cy="297.9" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="431.2" y="311.9" font-size="19" fill="#1f2328" text-anchor="start" font-weight="700">67.0</text>
+<circle cx="606.7" cy="225.2" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="606.7" y="207.2" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">78.3</text>
+<circle cx="789.1" cy="223.9" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="789.1" y="205.9" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">78.5</text>
+<circle cx="973.2" cy="213.0" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="973.2" y="195.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">80.2</text>
+<circle cx="1111.4" cy="227.8" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="1111.4" y="209.8" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">77.9</text>
+<line x1="185.0" y1="565.3" x2="737.5" y2="263.1" stroke="#257de0" stroke-width="3.5"/>
+<line x1="737.5" y1="263.1" x2="1105.8" y2="258.0" stroke="#257de0" stroke-width="3.5"/>
+<line x1="1105.8" y1="258.0" x2="1244.0" y2="261.9" stroke="#257de0" stroke-width="3.5"/>
+<circle cx="185.0" cy="565.3" r="8" fill="#257de0" stroke="#fff" stroke-width="2.5"/>
+<text x="169.0" y="579.3" font-size="19" fill="#1f2328" text-anchor="end" font-weight="700">25.4</text>
+<circle cx="737.5" cy="263.1" r="8" fill="#257de0" stroke="#fff" stroke-width="2.5"/>
+<text x="737.5" y="297.1" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">72.4</text>
+<circle cx="1105.8" cy="258.0" r="8" fill="#257de0" stroke="#fff" stroke-width="2.5"/>
+<text x="1105.8" y="292.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">73.2</text>
+<circle cx="1244.0" cy="261.9" r="8" fill="#257de0" stroke="#fff" stroke-width="2.5"/>
+<text x="1244.0" y="295.9" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="700">72.6</text>
+<text x="1310.0" y="217.5" font-size="25" fill="#f47230" text-anchor="start" font-weight="700">4B</text>
+<text x="1350.0" y="217.5" font-size="17" fill="#5b6470" text-anchor="start">최종은 두 모델의</text>
+<text x="1350.0" y="241.5" font-size="17" fill="#5b6470" text-anchor="start">평균으로 76.2</text>
+<text x="1310.0" y="275.4" font-size="25" fill="#257de0" text-anchor="start" font-weight="700">2B</text>
+<text x="1350.0" y="275.4" font-size="17" fill="#5b6470" text-anchor="start">마지막 점이 최종</text>
+<text x="359.5" y="342.9" font-size="1" fill="#1f2328" text-anchor="start"></text>
+<text x="335.5" y="236.8" font-size="19" fill="#00a383" text-anchor="middle" font-weight="700">8B (0.85사이클에서 멈춤)</text>
+<text x="60.0" y="672.0" font-size="18" fill="#5b6470" text-anchor="start">일반 도면 점수는 3사이클 무렵부터 거의 그대로다. 마지막 학습은 팀 도면을 배우는 단계라 이 점수는 조금 내려갔고, 팀 도면 점수가 크게 올랐다.</text>
+<text x="60.0" y="702.0" font-size="18" fill="#5b6470" text-anchor="start">2B의 3사이클은 PC에서 학습한 모델이고, 5사이클은 PC 모델과 엘리스 모델을 합친 뒤 더 학습한 모델이다. 서로 다른 자료의 사이클을 이어서 더한 값이다.</text></svg>

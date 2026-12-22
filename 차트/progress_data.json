@@ -1,18 +1,18 @@
 {
- "_설명": "학습 전(0)부터 사이클이 늘 때마다 같은 검증 자료(val_clean 507조각)로 잰 값. tiles=누적 학습 조각 수. 값이 null이면 '측정 전'. 새 결과가 오면 points에 추가하고 python3 make_progress.py 실행. x=누적 사이클(서로 다른 자료의 사이클을 이어 더한 값, 사용자 요청). est=true는 추정(점선·속 빈 점).",
+ "_설명": "학습 전(0)부터 사이클이 늘 때마다 같은 검증 자료(val_clean 507조각)로 잰 값. tiles=누적 학습 조각 수. 값이 null이면 '측정 전'. 새 결과가 오면 points에 추가하고 python3 make_progress.py 실행. x=누적 사이클(서로 다른 자료의 사이클을 이어 더한 값, 사용자 요청). est=true는 추정(점선·속 빈 점). final=true는 최종 모델(별표). 색은 모델 크기(2B 파랑·4B 주황·8B 초록).",
  "models": {
   "2B": "#257de0",
+  "2B 이어": "#257de0",
+  "2B 합침": "#257de0",
+  "P2 팔A": "#257de0",
+  "P2 팔B": "#257de0",
+  "2B U5b": "#257de0",
+  "2B 평균": "#257de0",
   "4B": "#f47230",
-  "8B": "#00b894",
-  "2B 이어": "#8e5bd9",
-  "2B 합침": "#d6336c",
-  "4B 이어": "#8c564b",
-  "P2 팔A": "#f783ac",
-  "P2 팔B": "#6c757d",
-  "4B U5b": "#e0a100",
-  "2B U5b": "#0b7285",
-  "4B 평균": "#c92a2a",
-  "2B 평균": "#4263eb"
+  "4B 이어": "#f47230",
+  "4B U5b": "#f47230",
+  "4B 평균": "#f47230",
+  "8B": "#00a383"
  },
  "points": [
   {
@@ -26,7 +26,8 @@
    "box": 0.5,
    "synth": 24.0,
    "x": 0,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -39,7 +40,8 @@
    "box": 3.1,
    "synth": 63.3,
    "x": 0,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -52,7 +54,8 @@
    "box": 43.6,
    "synth": 87.3,
    "x": 1.25,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -65,7 +68,8 @@
    "box": 53.8,
    "synth": 90.7,
    "x": 1.8,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -78,7 +82,8 @@
    "box": 52.3,
    "synth": 84.0,
    "x": 2.29,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -91,7 +96,8 @@
    "box": 52.3,
    "synth": 92.0,
    "x": 2.79,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -104,7 +110,8 @@
    "box": 52.3,
    "synth": 94.7,
    "x": 3.28,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B",
@@ -117,7 +124,8 @@
    "box": 55.9,
    "synth": 94.0,
    "x": 3.51,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "8B",
@@ -130,7 +138,8 @@
    "box": 3.1,
    "synth": 99.3,
    "x": 0,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "8B",
@@ -143,7 +152,8 @@
    "box": 44.1,
    "synth": 90.7,
    "x": 0.85,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B",
@@ -156,7 +166,8 @@
    "F1": 70.2,
    "box": 43.6,
    "synth": null,
-   "est": true
+   "est": true,
+   "final": false
   },
   {
    "model": "2B",
@@ -169,7 +180,8 @@
    "F1": 71.3,
    "box": 43.9,
    "synth": null,
-   "est": true
+   "est": true,
+   "final": false
   },
   {
    "model": "2B",
@@ -182,7 +194,8 @@
    "F1": 72.4,
    "box": 44.1,
    "synth": 81.3,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B",
@@ -196,7 +209,8 @@
    "box": 43.6,
    "synth": 82.0,
    "est": false,
-   "below": true
+   "below": true,
+   "final": false
   },
   {
    "model": "2B",
@@ -209,7 +223,8 @@
    "F1": 71.5,
    "box": 43.1,
    "synth": 79.3,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B",
@@ -222,7 +237,8 @@
    "F1": 52.2,
    "box": 25.6,
    "synth": 68.7,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B 이어",
@@ -236,7 +252,8 @@
    "box": 44.1,
    "synth": 81.3,
    "est": false,
-   "nolabel": true
+   "nolabel": true,
+   "final": false
   },
   {
    "model": "2B 이어",
@@ -249,7 +266,8 @@
    "box": 47.7,
    "synth": 88.7,
    "x": 4,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B 합침",
@@ -262,7 +280,8 @@
    "box": 46.2,
    "synth": 87.3,
    "x": 5,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B 이어",
@@ -276,7 +295,8 @@
    "synth": 94.7,
    "x": 3.28,
    "est": false,
-   "nolabel": true
+   "nolabel": true,
+   "final": false
   },
   {
    "model": "4B 이어",
@@ -289,7 +309,8 @@
    "box": 61.5,
    "synth": 96.0,
    "x": 4.28,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "P2 팔A",
@@ -302,7 +323,8 @@
    "F1": 76.1,
    "box": 46.7,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "P2 팔B",
@@ -315,7 +337,8 @@
    "F1": 75.6,
    "box": 48.7,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B 합침",
@@ -328,7 +351,8 @@
    "F1": 74.5,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B 이어",
@@ -341,7 +365,8 @@
    "F1": 77.1,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B U5b",
@@ -355,7 +380,8 @@
    "synth": null,
    "x": 4.28,
    "est": false,
-   "nolabel": true
+   "nolabel": true,
+   "final": false
   },
   {
    "model": "2B U5b",
@@ -369,7 +395,8 @@
    "synth": null,
    "x": 5,
    "est": false,
-   "nolabel": true
+   "nolabel": true,
+   "final": false
   },
   {
    "model": "4B U5b",
@@ -382,7 +409,8 @@
    "F1": 73.6,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "2B U5b",
@@ -395,33 +423,143 @@
    "F1": 71.0,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "final": false
   },
   {
    "model": "4B 평균",
    "stage": "U5a·U5b 가중치 50:50 평균. 추가 학습 없음, 최종 4B. x는 표시 위치일 뿐 사이클이 아님",
    "cycle": "추가 학습 없음",
-   "x": 6.45,
+   "x": 6.3,
    "tiles": null,
    "P": null,
    "R": null,
    "F1": 76.2,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "note": "x는 표시 위치일 뿐 사이클이 아님",
+   "final": true
   },
   {
    "model": "2B 평균",
    "stage": "U5a·U5b 가중치 50:50 평균. 추가 학습 없음, 미채택. x는 표시 위치일 뿐 사이클이 아님",
    "cycle": "추가 학습 없음",
-   "x": 6.8,
+   "x": 6.3,
    "tiles": null,
    "P": null,
    "R": null,
    "F1": 75.6,
    "box": null,
    "synth": null,
-   "est": false
+   "est": false,
+   "note": "x는 표시 위치일 뿐 사이클이 아님",
+   "final": false
+  },
+  {
+   "model": "4B 이어",
+   "stage": "U5a s1290: B4c10에서 build11a_cur 0.75사이클. 평균 모델의 재료",
+   "cycle": "build8 1.25 + build9 2.03 + build10 1 + build11a 0.75",
+   "x": 5.03,
+   "tiles": null,
+   "P": null,
+   "R": null,
+   "F1": 77.9,
+   "box": null,
+   "synth": null,
+   "est": false,
+   "final": false
+  },
+  {
+   "model": "2B 합침",
+   "stage": "U5a s1290: B2m3r에서 build11a_cur 0.75사이클. 최종 2B",
+   "cycle": "합친 모델 + build10 1 + build11a 0.75",
+   "x": 5.75,
+   "tiles": null,
+   "P": null,
+   "R": null,
+   "F1": 72.6,
+   "box": null,
+   "synth": null,
+   "est": false,
+   "final": true
   }
- ]
+ ],
+ "team": {
+  "_설명": "팀 도면 위치 F1(%). ci는 품번 묶음 95% 신뢰구간(test_cad2만 기록). val_cad2 = 모델을 고르는 데 쓴 검증 자료(690조각), test_cad2 = 봉인해 두고 마지막에 한 번 잰 시험 자료(144조각).",
+  "val_cad2": {
+   "4B": [
+    [
+     "이전 B4c10",
+     35.3
+    ],
+    [
+     "U5a",
+     76.7
+    ],
+    [
+     "U5b (미채택)",
+     78.9
+    ],
+    [
+     "평균 (최종)",
+     79.8
+    ]
+   ],
+   "2B": [
+    [
+     "이전 B2m3r",
+     30.7
+    ],
+    [
+     "U5a (최종)",
+     73.0
+    ],
+    [
+     "U5b (미채택)",
+     70.6
+    ],
+    [
+     "평균 (미채택)",
+     72.6
+    ]
+   ]
+  },
+  "test_cad2": {
+   "4B": [
+    [
+     "이전 B4c10",
+     39.8,
+     30.0,
+     49.2
+    ],
+    [
+     "U5a",
+     76.2,
+     67.4,
+     85.0
+    ],
+    [
+     "평균 (최종)",
+     78.5,
+     70.1,
+     88.1
+    ]
+   ],
+   "2B": [
+    [
+     "이전 B2m3r",
+     37.7,
+     31.4,
+     44.6
+    ],
+    [
+     "U5a (최종)",
+     86.0,
+     79.9,
+     92.7
+    ]
+   ]
+  }
+ }
 }

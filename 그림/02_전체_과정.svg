@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">한눈에 보는 전체 과정</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">팀 PC에서 자료를 만들고, 엘리스 GPU에서 학습한 뒤, 결과를 다시 PC 프로그램에 넣었다</text>
+<rect x="60.0" y="190.0" width="262.0" height="330.0" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="191.0" cy="190" r="30" fill="#2f5fa8"/>
+<text x="191.0" y="201.0" font-size="30" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<text x="191.0" y="276.0" font-size="26" fill="#1f2328" text-anchor="middle" font-weight="700">도면 만들기</text>
+<text x="191.0" y="326.0" font-size="20" fill="#5b6470" text-anchor="middle">AutoDraft KS가</text>
+<text x="191.0" y="358.0" font-size="20" fill="#5b6470" text-anchor="middle">3D 모델로 2D 도면을</text>
+<text x="191.0" y="390.0" font-size="20" fill="#5b6470" text-anchor="middle">자동으로 그린다</text>
+<rect x="116.0" y="446.0" width="150.0" height="42.0" rx="21" fill="#2f5fa8" stroke="none" stroke-width="0"/>
+<text x="191.0" y="474.0" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">팀 PC</text>
+<line x1="326.0" y1="355.0" x2="348.0" y2="355.0" stroke="#5b6470" stroke-width="3"/><path d="M358 355l-14 -8v16z" fill="#5b6470"/>
+<rect x="362.0" y="190.0" width="262.0" height="330.0" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="493.0" cy="190" r="30" fill="#2f5fa8"/>
+<text x="493.0" y="201.0" font-size="30" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<text x="493.0" y="276.0" font-size="26" fill="#1f2328" text-anchor="middle" font-weight="700">학습 자료 만들기</text>
+<text x="493.0" y="326.0" font-size="20" fill="#5b6470" text-anchor="middle">도면을 768픽셀 조각으로</text>
+<text x="493.0" y="358.0" font-size="20" fill="#5b6470" text-anchor="middle">자르고, 결함 위치를</text>
+<text x="493.0" y="390.0" font-size="20" fill="#5b6470" text-anchor="middle">상자로 표시한다</text>
+<rect x="418.0" y="446.0" width="150.0" height="42.0" rx="21" fill="#2f5fa8" stroke="none" stroke-width="0"/>
+<text x="493.0" y="474.0" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">팀 PC</text>
+<line x1="628.0" y1="355.0" x2="650.0" y2="355.0" stroke="#5b6470" stroke-width="3"/><path d="M660 355l-14 -8v16z" fill="#5b6470"/>
+<rect x="664.0" y="190.0" width="262.0" height="330.0" rx="14" fill="#fff" stroke="#7a4fc4" stroke-width="3"/>
+<circle cx="795.0" cy="190" r="30" fill="#7a4fc4"/>
+<text x="795.0" y="201.0" font-size="30" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<text x="795.0" y="276.0" font-size="26" fill="#1f2328" text-anchor="middle" font-weight="700">AI 학습</text>
+<text x="795.0" y="326.0" font-size="20" fill="#5b6470" text-anchor="middle">A100 GPU 2장으로</text>
+<text x="795.0" y="358.0" font-size="20" fill="#5b6470" text-anchor="middle">Qwen3-VL 2B·4B·8B를</text>
+<text x="795.0" y="390.0" font-size="20" fill="#5b6470" text-anchor="middle">학습한다</text>
+<rect x="720.0" y="446.0" width="150.0" height="42.0" rx="21" fill="#7a4fc4" stroke="none" stroke-width="0"/>
+<text x="795.0" y="474.0" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">엘리스 GPU</text>
+<line x1="930.0" y1="355.0" x2="952.0" y2="355.0" stroke="#5b6470" stroke-width="3"/><path d="M962 355l-14 -8v16z" fill="#5b6470"/>
+<rect x="966.0" y="190.0" width="262.0" height="330.0" rx="14" fill="#fff" stroke="#7a4fc4" stroke-width="3"/>
+<circle cx="1097.0" cy="190" r="30" fill="#7a4fc4"/>
+<text x="1097.0" y="201.0" font-size="30" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<text x="1097.0" y="276.0" font-size="26" fill="#1f2328" text-anchor="middle" font-weight="700">시험하고 고르기</text>
+<text x="1097.0" y="326.0" font-size="20" fill="#5b6470" text-anchor="middle">같은 시험지로 점수를</text>
+<text x="1097.0" y="358.0" font-size="20" fill="#5b6470" text-anchor="middle">재고, 가장 나은</text>
+<text x="1097.0" y="390.0" font-size="20" fill="#5b6470" text-anchor="middle">모델을 고른다</text>
+<rect x="1022.0" y="446.0" width="150.0" height="42.0" rx="21" fill="#7a4fc4" stroke="none" stroke-width="0"/>
+<text x="1097.0" y="474.0" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">엘리스 GPU</text>
+<line x1="1232.0" y1="355.0" x2="1254.0" y2="355.0" stroke="#5b6470" stroke-width="3"/><path d="M1264 355l-14 -8v16z" fill="#5b6470"/>
+<rect x="1268.0" y="190.0" width="262.0" height="330.0" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="3"/>
+<circle cx="1399.0" cy="190" r="30" fill="#2f5fa8"/>
+<text x="1399.0" y="201.0" font-size="30" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<text x="1399.0" y="276.0" font-size="26" fill="#1f2328" text-anchor="middle" font-weight="700">프로그램에 넣기</text>
+<text x="1399.0" y="326.0" font-size="20" fill="#5b6470" text-anchor="middle">프로그램이 만든 도면을</text>
+<text x="1399.0" y="358.0" font-size="20" fill="#5b6470" text-anchor="middle">학습한 AI가 검사해</text>
+<text x="1399.0" y="390.0" font-size="20" fill="#5b6470" text-anchor="middle">결함을 알려 준다</text>
+<rect x="1324.0" y="446.0" width="150.0" height="42.0" rx="21" fill="#2f5fa8" stroke="none" stroke-width="0"/>
+<text x="1399.0" y="474.0" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">팀 PC</text>
+<path d="M1097 530V600H493V536" fill="none" stroke="#5b6470" stroke-width="3" stroke-dasharray="8 7"/><path d="M493 524l-8 14h16z" fill="#5b6470"/>
+<rect x="595.0" y="578.0" width="400.0" height="44.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="795.0" y="608.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">틀린 도면을 모아 다음 학습 자료에 더한다</text>
+<text x="60.0" y="690.0" font-size="18" fill="#5b6470" text-anchor="start">사이클 = 학습 자료 전체를 한 번 다 보는 것. 자료 1만 조각을 한 번 다 보면 1사이클이다.</text></svg>

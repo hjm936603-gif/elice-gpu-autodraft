@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">학습하지 않은 AI와 최종 AI의 차이</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">최종 시험 종합 점수(위치 F1, %) · 팀 도면 144조각, 실제 결함 72개 · 결함의 자리까지 맞혀야 점수를 준다</text>
+<text x="60.0" y="170.0" font-size="34" fill="#257de0" text-anchor="start" font-weight="700">2B</text>
+<text x="122.0" y="170.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">+85.2점</text>
+<line x1="60.0" y1="560.0" x2="530.0" y2="560.0" stroke="#9aa1ab" stroke-width="2"/>
+<path d="M80 560v-0.0q0 -3.0 3.0 -3.0h113.9q3.0 0 3.0 3.0v0.0z" fill="#aeb5bf"/>
+<text x="140.0" y="545.0" font-size="24" fill="#1f2328" text-anchor="middle">0.8</text>
+<text x="140.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">학습 전</text>
+<text x="140.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">원래 모델</text>
+<path d="M235 560v-143.4q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v143.4z" fill="#8fbdf0"/>
+<text x="295.0" y="400.6" font-size="24" fill="#1f2328" text-anchor="middle">38.8</text>
+<text x="295.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">엘리스 전</text>
+<text x="295.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">팀 PC에서 학습</text>
+<path d="M390 560v-322.8q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v322.8z" fill="#257de0"/>
+<text x="450.0" y="221.2" font-size="30" fill="#1f2328" text-anchor="middle" font-weight="700">86.0</text>
+<text x="450.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">최종</text>
+<text x="450.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">엘리스에서 학습</text>
+<text x="565.0" y="170.0" font-size="34" fill="#f47230" text-anchor="start" font-weight="700">4B</text>
+<text x="627.0" y="170.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">+67.1점</text>
+<line x1="565.0" y1="560.0" x2="1035.0" y2="560.0" stroke="#9aa1ab" stroke-width="2"/>
+<path d="M585 560v-38.9q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v38.9z" fill="#aeb5bf"/>
+<text x="645.0" y="505.1" font-size="24" fill="#1f2328" text-anchor="middle">11.3</text>
+<text x="645.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">학습 전</text>
+<text x="645.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">원래 모델</text>
+<path d="M740 560v-147.2q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v147.2z" fill="#fbbd9b"/>
+<text x="800.0" y="396.8" font-size="24" fill="#1f2328" text-anchor="middle">39.8</text>
+<text x="800.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">1차</text>
+<text x="800.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">엘리스, 일반 도면</text>
+<path d="M895 560v-294.3q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v294.3z" fill="#f47230"/>
+<text x="955.0" y="249.7" font-size="30" fill="#1f2328" text-anchor="middle" font-weight="700">78.5</text>
+<text x="955.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">최종</text>
+<text x="955.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">팀 도면까지 학습</text>
+<text x="1070.0" y="170.0" font-size="34" fill="#00a383" text-anchor="start" font-weight="700">8B</text>
+<text x="1132.0" y="170.0" font-size="26" fill="#5b6470" text-anchor="start">중간 비교용</text>
+<line x1="1070.0" y1="560.0" x2="1540.0" y2="560.0" stroke="#9aa1ab" stroke-width="2"/>
+<path d="M1090 560v-23.7q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v23.7z" fill="#aeb5bf"/>
+<text x="1150.0" y="520.3" font-size="24" fill="#1f2328" text-anchor="middle">7.3</text>
+<text x="1150.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">학습 전</text>
+<text x="1150.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">원래 모델</text>
+<path d="M1245 560v-160.5q0 -4.0 4.0 -4.0h112.0q4.0 0 4.0 4.0v160.5z" fill="#7fd1c0"/>
+<text x="1305.0" y="383.5" font-size="24" fill="#1f2328" text-anchor="middle">43.3</text>
+<text x="1305.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">1차</text>
+<text x="1305.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">엘리스, 0.85사이클</text>
+<rect x="1400" y="440" width="120" height="118" rx="6" fill="none" stroke="#aeb5bf" stroke-width="2" stroke-dasharray="7 6"/><text x="1460.0" y="507.0" font-size="22" fill="#5b6470" text-anchor="middle">제외</text>
+<text x="1460.0" y="592.0" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">제외</text>
+<text x="1460.0" y="618.0" font-size="16" fill="#5b6470" text-anchor="middle">최종 후보 아님</text>
+<text x="60.0" y="672.0" font-size="19" fill="#1f2328" text-anchor="start">2B 최종 모델은 PC에서 배운 것을 이어받았다. 38.8점까지는 PC 학습의 몫이고, 엘리스에서 오른 몫은 약 47점이다.</text>
+<text x="60.0" y="704.0" font-size="17" fill="#5b6470" text-anchor="start">학습 전 점수가 낮은 것은 우리 결함 기준과 답 형식을 배운 적이 없기 때문이다. 최종 2B에는 질문에 검사 규칙을 넣은 효과도 섞여 있다. 시험 부품이 9종이다.</text>
+<text x="60.0" y="732.0" font-size="17" fill="#5b6470" text-anchor="start">95% 신뢰구간은 최종 2B 79.9~92.7, 최종 4B 70.1~88.1이다. 원래 모델, PC 학습 2B, 8B는 최종 채점 뒤에 추가로 쟀다. 8B는 팀 도면을 배우지 않았다.</text></svg>

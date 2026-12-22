@@ -1,90 +1,149 @@
+"""progress_data.json 으로 두 차트를 그린다: 사이클별_정확도_변화, 팀도면_최종비교 (.svg, .png)"""
 import json, os, cairosvg
-D=os.path.dirname(os.path.abspath(__file__))
-d=json.load(open(os.path.join(D,'progress_data.json'),encoding='utf-8'))
-pts=d['points']; cols=d['models']
-panels=[('F1','F1 (%) — 종합 점수'),('P','정밀도 (%)'),('R','재현율 (%)'),('box','상자 적중 (%)')]
-W,H=1600,1334; PW,PH=660,340; X0,Y0=90,200; GX,GY=760,450
-FONT="Noto Sans CJK KR, Noto Sans CJK SC, sans-serif"; T1,T2,GRID='#1f2328','#6b7280','#e5e7eb'
-xmax=7.0
-# 점이 몰린 F1 오른쪽 구간의 이름표 위치 (dx, dy, 정렬)
-FIX={('F1','4B 이어',5.28):(-14,-42,'start'),('F1','P2 팔A',5.5):(28,-32,'start'),('F1','P2 팔B',5.5):(38,-14,'start'),
- ('F1','4B U5b',5.28):(-6,46,'start'),('F1','2B U5b',5.75):(34,46,'start'),('F1','2B 합침',5):(-14,22,'end'),('F1','2B',5):(10,56,'start'),
- ('F1','2B 합침',6):(-10,32,'start'),('F1','4B 평균',6.45):(28,-36,'start'),('F1','2B 평균',6.8):(-20,24,'start'),('F1','4B',3.51):(-9,11,'end'),('F1','2B 이어',4):(-22,-10,'start'),('F1','2B',4):(-9,24,'end'),('F1','2B',4.72):(-12,14,'end')}
-o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">',f'<rect width="{W}" height="{H}" fill="#fff"/>',
- f'<text x="{X0-30}" y="52" font-size="30" font-weight="700" fill="{T1}">학습 전(0사이클)부터 사이클이 늘 때의 정확도 변화 (모델별)</text>',
- f'<text x="{X0-30}" y="88" font-size="17" fill="{T2}">가로축 = 누적 학습 사이클(서로 다른 학습 자료의 사이클을 이어서 더한 값) · 값 = 같은 검증 자료 val_clean 507조각</text>',
- f'<text x="{X0-30}" y="114" font-size="17" fill="{T2}">2B: 0~3 = PC 학습(3 = run6 실측), 4 = 엘리스 1판(build9), 5 = 엘리스 2판(build10) · 4B: build8 1.25 + build9 2.26 · 8B: build8 0.85</text>']
-lx=X0-30
-for m,c in cols.items():
-    o.append(f'<line x1="{lx}" y1="150" x2="{lx+28}" y2="150" stroke="{c}" stroke-width="3"/><circle cx="{lx+14}" cy="150" r="5" fill="{c}" stroke="#fff" stroke-width="2"/><text x="{lx+36}" y="156" font-size="17" fill="{T1}">{m}</text>'); lx+=76+(38 if len(m)>2 else 0)
-o.append(f'<line x1="{lx}" y1="150" x2="{lx+28}" y2="150" stroke="{T2}" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="{lx+14}" cy="150" r="5" fill="#fff" stroke="{T2}" stroke-width="2.5"/><text x="{lx+36}" y="156" font-size="17" fill="{T1}">추정</text>')
-for i,(k,title) in enumerate(panels):
-    px=X0+(i%2)*GX; py=Y0+(i//2)*GY
-    o.append(f'<text x="{px}" y="{py-16}" font-size="20" font-weight="700" fill="{T1}">{title}</text>')
-    vals=[p[k] for p in pts if p[k] is not None]
-    lo=max(0,(min(vals)//10)*10-10); hi=min(100,(max(vals)//10)*10+10)
-    sx=lambda e,px=px:px+e/xmax*PW; sy=lambda v,py=py,lo=lo,hi=hi:py+PH-(v-lo)/(hi-lo)*PH
-    v=lo
-    while v<=hi+0.01:
-        o.append(f'<line x1="{px}" y1="{sy(v):.1f}" x2="{px+PW}" y2="{sy(v):.1f}" stroke="{GRID}"/><text x="{px-8}" y="{sy(v)+5:.1f}" font-size="14" fill="{T2}" text-anchor="end">{v:g}</text>'); v+=10
-    for e in range(0,7):
-        o.append(f'<text x="{sx(e):.1f}" y="{py+PH+22}" font-size="14" fill="{T2}" text-anchor="middle">{"학습 전" if e==0 else f"{e}사이클"}</text>')
-    o.append(f'<line x1="{sx(3.5):.1f}" y1="{py}" x2="{sx(3.5):.1f}" y2="{py+PH}" stroke="#c4c9d0" stroke-dasharray="3 4"/><text x="{sx(3.5)-6:.1f}" y="{py+PH-8}" font-size="12" fill="{T2}" text-anchor="end">2B: PC</text><text x="{sx(3.5)+6:.1f}" y="{py+PH-8}" font-size="12" fill="{T2}">2B: 엘리스</text>')
-    if k=='F1': o.append(f'<text x="{sx(6.62):.1f}" y="{py+PH+22}" font-size="14" fill="{T2}" text-anchor="middle">평균</text>')
-    placed=[]
-    z=sorted([(sy(p[k]),p['model'],p[k]) for p in pts if p['x']==0 and p[k] is not None])
-    ys=[]
-    for y,m,val in z:
-        ty=y+5
-        if ys and ty<ys[-1]+18: ty=ys[-1]+18
-        ys.append(ty)
-    for j in range(len(ys)-1,-1,-1):
-        if ys[j]>py+PH-2: ys[j]=py+PH-2
-        if j<len(ys)-1 and ys[j]>ys[j+1]-18: ys[j]=ys[j+1]-18
-    for (y,m,val),ty in zip(z,ys):
-        placed.append((sx(0)+14,ty-13,sx(0)+80,ty+2)); o.append(f'<text x="{sx(0)+14:.1f}" y="{ty:.1f}" font-size="14" font-weight="700" fill="{cols[m]}">{m} {val:.1f}</text>')
-    for m,c in cols.items():
-        s=sorted([p for p in pts if p['model']==m and p[k] is not None],key=lambda p:p['x'])
-        for a,b in zip(s,s[1:]):
-            dash=' stroke-dasharray="7 6"' if (a['est'] or b['est']) else ''
-            o.append(f'<line x1="{sx(a["x"]):.1f}" y1="{sy(a[k]):.1f}" x2="{sx(b["x"]):.1f}" y2="{sy(b[k]):.1f}" stroke="{c}" stroke-width="2.5"{dash}/>')
+D = os.path.dirname(os.path.abspath(__file__))
+d = json.load(open(os.path.join(D, 'progress_data.json'), encoding='utf-8'))
+pts, cols = d['points'], d['models']
+FONT = "Noto Sans CJK KR, Noto Sans CJK SC, sans-serif"
+T1, T2, GRID = '#1f2328', '#6b7280', '#e5e7eb'
+SIZE = {'2B': '#257de0', '4B': '#f47230', '8B': '#00a383'}
+NAME = {('4B 이어', 4.28): '4B B4c10', ('4B 이어', 5.03): '4B U5a s1290', ('4B 이어', 5.28): '4B U5a 끝', ('4B U5b', 5.28): '4B U5b (미채택)',
+        ('4B 평균', 6.3): '최종 4B (평균)', ('2B 평균', 6.3): '2B 평균 (미채택)', ('2B 합침', 5): '2B B2m3r', ('2B 합침', 5.75): '최종 2B (U5a s1290)',
+        ('2B 합침', 6): '2B U5a 끝', ('P2 팔A', 5.5): '2B P2 팔A', ('P2 팔B', 5.5): '2B P2 팔B', ('2B U5b', 5.75): '2B U5b (미채택)',
+        ('2B 이어', 4): '2B B2r6c', ('2B', 5): '2B B2r2c', ('2B', 4): '2B B2r1'}
+# 이름표 위치 (dx, dy, 정렬). 기본은 오른쪽 위
+ZOOM = {('4B 이어', 4.28): (12, -10, 'start'), ('4B 이어', 5.03): (12, -12, 'start'), ('4B 이어', 5.28): (14, 5, 'start'), ('4B U5b', 5.28): (14, 5, 'start'),
+        ('4B 평균', 6.3): (0, -20, 'middle'), ('2B 평균', 6.3): (0, 24, 'middle'), ('2B 합침', 5): (-14, 2, 'end'), ('2B 합침', 5.75): (18, 6, 'start'),
+        ('2B 합침', 6): (12, 16, 'start'), ('P2 팔A', 5.5): (12, -6, 'start'), ('P2 팔B', 5.5): (12, 18, 'start'), ('2B U5b', 5.75): (0, 26, 'middle'),
+        ('2B 이어', 4): (14, -2, 'start'), ('2B', 5): (-12, 20, 'end'), ('2B', 4): (14, 18, 'start')}
+OVER = {('8B', .85): (-10, -8, 'end'), ('2B', 1): (-10, 26, 'end'), ('4B', 1.25): (12, 20, 'start'), ('4B', 1.8): (-2, -20, 'end'), ('2B', 2): (0, 26, 'middle'),
+        ('4B', 2.29): (0, -14, 'middle'), ('4B', 2.79): (0, -14, 'middle'), ('4B', 3.28): (0, -14, 'middle'), ('4B', 3.51): (4, 20, 'start'), ('2B', 3): (14, 26, 'middle'),
+        ('2B', 4.72): (12, 6, 'start')}
+
+def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
+def text(x, y, s, size=15, fill=T1, anchor='start', bold=False, halo=False):
+    h = ' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"' if halo else ''
+    body = f'x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}"' + (' font-weight="700"' if bold else '')
+    back = f'<text {body} fill="#fff"{h}>{esc(s)}</text>' if halo else ''
+    return back + f'<text {body} fill="{fill}">{esc(s)}</text>'
+def star(x, y, r, c):
+    import math
+    q = ' '.join(f'{x+(r if i%2==0 else r*.45)*math.sin(i*math.pi/5):.1f},{y-(r if i%2==0 else r*.45)*math.cos(i*math.pi/5):.1f}' for i in range(10))
+    return f'<polygon points="{q}" fill="{c}" stroke="{T1}" stroke-width="1.5" stroke-linejoin="round"/>'
+def mark(p, x, y, r=6):
+    c = cols[p['model']]
+    if p.get('final'): return star(x, y, r * 2.1, c)
+    if p['est']: return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r-.5}" fill="#fff" stroke="{c}" stroke-width="2.5"/>'
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}" stroke="#fff" stroke-width="2"/>'
+def save(name, o, w, h):
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}"><rect width="{w}" height="{h}" fill="#fff"/>' + '\n'.join(o) + '</svg>'
+    open(os.path.join(D, name + '.svg'), 'w', encoding='utf-8').write(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(D, name + '.png'), output_width=w * 2, output_height=h * 2)
+
+def panel(o, key, title, px, py, pw, ph, x0, x1, lo, hi, step, ticks, labels, sub=''):
+    sx = lambda x: px + (x - x0) / (x1 - x0) * pw
+    sy = lambda v: py + ph - (v - lo) / (hi - lo) * ph
+    o.append(text(px, py - 18, title, 20, bold=True) + (text(px + pw, py - 18, sub, 14, T2, 'end') if sub else ''))
+    v = lo
+    while v <= hi + .01:
+        o.append(f'<line x1="{px}" y1="{sy(v):.1f}" x2="{px+pw}" y2="{sy(v):.1f}" stroke="{GRID}"/>' + text(px - 8, sy(v) + 5, f'{v:g}', 14, T2, 'end')); v += step
+    for x, s in ticks: o.append(text(sx(x), py + ph + 24, s, 14, T2, 'middle'))
+    vis = lambda p: p[key] is not None and x0 <= p['x'] <= x1 and lo <= p[key] <= hi
+    for m in cols:
+        if m in ('4B 평균', '2B 평균'): continue
+        s = sorted((p for p in pts if p['model'] == m and p[key] is not None), key=lambda p: p['x'])
+        for a, b in zip(s, s[1:]):
+            if not (vis(a) and vis(b)): continue
+            dash = ' stroke-dasharray="7 6"' if a['est'] or b['est'] else ''
+            op = ' opacity=".45"' if 'U5b' in m else ''
+            o.append(f'<line x1="{sx(a["x"]):.1f}" y1="{sy(a[key]):.1f}" x2="{sx(b["x"]):.1f}" y2="{sy(b[key]):.1f}" stroke="{cols[m]}" stroke-width="2.5"{dash}{op}/>')
+    for p in sorted(pts, key=lambda p: bool(p.get('final'))):
+        if vis(p): o.append(mark(p, sx(p['x']), sy(p[key])))
     for p in pts:
-        if p[k] is not None: placed.append((sx(p['x'])-7,sy(p[k])-7,sx(p['x'])+7,sy(p[k])+7))
-    nh=lambda r:sum(1 for a in placed if not(r[2]<a[0] or r[0]>a[2] or r[3]<a[1] or r[1]>a[3]))
-    hit=lambda r:any(not(r[2]<a[0] or r[0]>a[2] or r[3]<a[1] or r[1]>a[3]) for a in placed)
-    for m,c in sorted(cols.items(),key=lambda mc:0 if mc[0] in ('2B 이어','2B 합침','4B 이어','P2 팔A','P2 팔B','4B U5b','2B U5b') else 1):
-        s=sorted([p for p in pts if p['model']==m and p[k] is not None],key=lambda p:p['x'])
-        for p in s:
-            qx,qy=sx(p['x']),sy(p[k])
-            if p['est']: o.append(f'<circle cx="{qx:.1f}" cy="{qy:.1f}" r="5.5" fill="#fff" stroke="{c}" stroke-width="2.5"/>')
-            else: o.append(f'<circle cx="{qx:.1f}" cy="{qy:.1f}" r="6" fill="{c}" stroke="#fff" stroke-width="2"/>')
-            if p['x']==0 or p.get('nolabel'): continue
-            lab=f'{m} {p[k]:.1f}'+('(추정)' if p['est'] else '')
-            wl=(92 if p['est'] else 58)+(26 if len(m)>2 else 0)
-            cands=[(qx+9,qy-9,'start'),(qx-9,qy-9,'end'),(qx+9,qy+19,'start'),(qx-9,qy+19,'end'),(qx+9,qy-26,'start'),(qx-9,qy-26,'end'),(qx+9,qy+36,'start'),(qx-9,qy+36,'end'),(qx-wl/2,qy-14,'mid'),(qx-wl/2,qy+26,'mid'),(qx-wl/2,qy-31,'mid'),(qx-wl/2,qy+43,'mid')]
-            if p.get('below') or (p['x']>5 and any(q['x']==p['x'] and q['model']!=m and q[k] is not None and q[k]>p[k] for q in pts)): cands=[c for c in cands if c[1]>qy]+[c for c in cands if c[1]<=qy]
-            fix=FIX.get((k,m,p['x']))
-            if fix: cands=[(qx+fix[0],qy+fix[1],fix[2])]
-            best=None
-            for tx,ty,anc in cands:
-                l=tx if anc=='start' else (tx-wl if anc=='end' else tx)
-                r=(l,ty-12,l+wl,ty+2); n=nh(r)
-                if best is None or n<best[0]: best=(n,tx,ty,anc,r)
-                if n==0: break
-            n,tx,ty,anc,r=best
-            if anc=='mid': tx=tx+wl/2; anc='middle'
-            if fix and abs(fix[1])+abs(fix[0])>40: o.append(f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{tx-3 if fix[0]>20 else tx+8:.1f}" y2="{ty-5 if fix[0]>20 else (ty+4 if fix[1]<0 else ty-13):.1f}" stroke="#9aa1ab" stroke-width="1"/>')
-            placed.append(r); o.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="13" fill="{T1}" text-anchor="{anc}">{lab}</text>')
-o.append(f'<text x="{X0-30}" y="{H-210}" font-size="15" fill="{T2}">※ 오른쪽 끝 \'평균\' = U5a와 U5b 가중치를 50:50으로 평균(추가 학습 없음, 가로 위치는 사이클이 아님). 4B 평균 76.2는 최종 모델(팀 도면 F1 79.8), 2B 평균 75.6은 미채택.</text>')
-o.append(f'<text x="{X0-30}" y="{H-186}" font-size="15" fill="{T2}">※ \'4B U5b\'(5.28, F1 73.6)와 \'2B U5b\'(5.75, F1 71.0) = 2차 학습. 둘 다 불합격이라 채택하지 않음. 같은 방식으로 잰 U5a s1290은 4B 77.9, 2B 72.6.</text>')
-o.append(f'<text x="{X0-30}" y="{H-162}" font-size="15" fill="{T2}">※ 갈색 \'4B 이어\' = 4B 3.28사이클(ep3638, F1 78.5)에서 기존 질문(힌트 없음)으로 build10 1사이클 학습(B4c10). F1 80.2로 4B 최고, 오진 28개, 합성 재현율 96.0.</text>')
-o.append(f'<text x="{X0-30}" y="{H-138}" font-size="15" fill="{T2}">※ 분홍 \'2B 합침\' = 두 2B를 섞은 모델을 압축해 build10 1사이클(B2m3r, 5) → build11a 1사이클(U5a, 6, F1 74.5). 갈색 5.28 = 4B U5a(F1 77.1, 같은 방식으로 다시 잰 B4c10은 78.3). 5.5 = P2 비교(팔A 76.1, 팔B 75.6).</text>')
-o.append(f'<text x="{X0-30}" y="{H-114}" font-size="15" fill="{T2}">※ 보라 \'2B 이어\' = PC run6(3사이클)에서 실제로 이어 학습한 엘리스 B2r6c(build10, 4사이클 지점으로 표시). 실제로 이어진 유일한 2B 갈래입니다.</text>')
-o.append(f'<text x="{X0-30}" y="{H-90}" font-size="15" fill="{T2}">※ 2B 4.72사이클(엘리스 2판 0.72 지점)은 학습률이 아직 높은 중간 지점이라 \'결함 없음\' 쪽으로 치우쳐 재현율이 낮고(35.9), 1사이클 끝(5)에서 회복한 것으로 추정.</text>')
-o.append(f'<text x="{X0-30}" y="{H-66}" font-size="15" fill="{T2}">※ 2B 1·2사이클은 PC 기록이 없어 추정(1 = 엘리스 B2r1 1사이클 값으로 대신, 2 = 1과 3의 중간값). 5사이클(엘리스 2판)은 실측.</text>')
-o.append(f'<text x="{X0-30}" y="{H-42}" font-size="15" fill="{T2}">※ 실제로 엘리스 1판·2판은 PC 3사이클 모델에서 이어 학습한 것이 아니라 학습 전 기본 모델에서 새로 시작했습니다. 차트는 학습량 비교를 위해 이어 붙인 것입니다.</text>')
-o.append(f'<text x="{X0-30}" y="{H-18}" font-size="15" fill="{T2}">※ 학습 전 8B 재현율 98.3은 거의 모든 조각을 결함으로 답한 결과(오진 374건). 2B 3사이클(run6)은 build6, 1판은 build9, 2판은 build10으로 자료가 서로 다릅니다.</text>')
-o.append('</svg>')
-svg='\n'.join(o); open(os.path.join(D,'사이클별_정확도_변화.svg'),'w',encoding='utf-8').write(svg)
-cairosvg.svg2png(bytestring=svg.encode(),write_to=os.path.join(D,'사이클별_정확도_변화.png'),output_width=W*2,output_height=H*2)
+        if not vis(p) or p.get('nolabel'): continue
+        k = labels(p)
+        if not k: continue
+        dx, dy, an, s = k
+        o.append(text(sx(p['x']) + dx, sy(p[key]) + dy, s, 16 if p.get('final') else 14, T1, an, bold=bool(p.get('final')), halo=True))
+    return sx, sy
+
+# 1) 사이클별 정확도 변화
+W, H = 1600, 1290
+o = [text(60, 50, '학습 전(0사이클)부터 사이클이 늘 때의 정확도 변화', 30, bold=True),
+     text(60, 82, '가로축 = 누적 학습 사이클(서로 다른 학습 자료의 사이클을 이어서 더한 값) · 모든 값은 같은 일반 도면 검증 자료 val_clean 507조각', 17, T2)]
+x = 60
+for n, c in SIZE.items():
+    o.append(f'<line x1="{x}" y1="112" x2="{x+30}" y2="112" stroke="{c}" stroke-width="3"/><circle cx="{x+15}" cy="112" r="6" fill="{c}" stroke="#fff" stroke-width="2"/>' + text(x + 40, 118, n, 17)); x += 95
+o.append(star(x + 12, 112, 12, '#9aa1ab') + text(x + 32, 118, '최종 모델', 17)); x += 135
+o.append(f'<line x1="{x}" y1="112" x2="{x+30}" y2="112" stroke="{T2}" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="{x+15}" cy="112" r="5.5" fill="#fff" stroke="{T2}" stroke-width="2.5"/>' + text(x + 40, 118, '추정', 17))
+start = {}
+ys = []
+for p in sorted((p for p in pts if p['x'] == 0), key=lambda p: -p['F1']): start[p['model']] = p
+def over(p):
+    k = (p['model'], p['x'])
+    if p['x'] == 0: return (14, {'8B': 5, '4B': -2, '2B': 14}[p['model']], 'start', f"{p['model']} {p['F1']:.1f}")
+    if k in OVER: dx, dy, an = OVER[k]; return dx, dy, an, f"{p['model']} {p['F1']:.1f}" + ('(추정)' if p['est'] else '')
+cyc = [(0, '학습 전')] + [(i, f'{i}사이클') for i in range(1, 7)]
+sx, sy = panel(o, 'F1', 'F1 (%) · 전체 흐름', 90, 190, 660, 430, 0, 6.6, 20, 90, 10, cyc, over)
+o.append(f'<rect x="{sx(3.85):.1f}" y="{sy(82):.1f}" width="{sx(6.55)-sx(3.85):.1f}" height="{sy(69.5)-sy(82):.1f}" fill="none" stroke="{T2}" stroke-width="1.5" stroke-dasharray="4 4" rx="6"/>' + text(sx(6.55), sy(82) - 8, '오른쪽에 확대', 14, T2, 'end'))
+def zoom(p):
+    k = (p['model'], p['x'])
+    if k in ZOOM: dx, dy, an = ZOOM[k]; return dx, dy, an, f"{NAME[k]} {p['F1']:.1f}"
+panel(o, 'F1', 'F1 (%) · 4사이클 뒤 확대', 850, 190, 690, 430, 3.85, 6.65, 69, 82, 1, [(4, '4사이클'), (5, '5사이클'), (5.75, '5.75'), (6.3, '평균(추가 학습 없음)')], zoom)
+def ends(key):
+    last = {}
+    for p in pts:
+        if p[key] is None: continue
+        s = p['model'][:2] if p['model'][0] in '248' else None
+        if p['model'] in ('4B 이어', '8B') or (p['model'] == '2B 합침'): last[p['model']] = p
+    def f(p):
+        if p['x'] == 0: return None
+        m = p['model']
+        if m == '8B': return (-4, -14, 'middle', f'8B {p[key]:.1f}')
+        if last.get(m) is p: return (0 if key != 'P' else 10, 24 if key == 'P' else -14, 'middle' if key != 'P' else 'start', f"{'4B B4c10' if m=='4B 이어' else '2B B2m3r' if m=='2B 합침' else '8B'} {p[key]:.1f}") if m != '2B 합침' else (None if key == 'P' else (10, 30, 'start', f'2B B2m3r {p[key]:.1f}'))
+    return f
+for i, (k, t, lo, hi) in enumerate([('P', '정밀도 (%)', 10, 100), ('R', '재현율 (%)', 20, 100), ('box', '상자 적중 (%)', 0, 70)]):
+    px = 90 + i * 505
+    sx, sy = panel(o, k, t, px, 730, 430, 300, 0, 6.6, lo, hi, 10 if hi - lo < 80 else 20, [(0, '학습 전')] + [(j, str(j)) for j in range(1, 7)], ends(k))
+    z = sorted((p for p in pts if p['x'] == 0), key=lambda p: -p[k]); prev = -99
+    for p in z:
+        y = max(sy(p[k]) + 5, prev + 17); prev = y
+    n = len(z); y = min(sy(z[0][k]) + 5, sy(lo) - 6 - 17 * (n - 1)) if sy(z[0][k]) > sy(lo) - 17 * n else None
+    for j, p in enumerate(z):
+        yy = (y + 17 * j) if y else (sy(p[k]) + 5)
+        o.append(text(sx(0) + 14, yy, f"{p['model']} {p[k]:.1f}", 14, halo=True))
+for i, s in enumerate([
+    "별표 = 최종 모델. 4B는 U5a·U5b 가중치 평균(76.2), 2B는 U5a s1290(72.6). 최종 선택은 이 점수가 아니라 팀 도면 점수로 했다(팀도면_최종비교 차트).",
+    "2B 1·2사이클은 PC 기록이 없어 추정. 엘리스 1판(4)·2판(5)은 PC 3사이클에서 이어 학습한 것이 아니라 새로 시작했고, 학습량 비교를 위해 이어 붙였다.",
+    "2B 4.72사이클(52.2)은 학습률이 아직 높은 중간 지점이라 재현율이 낮고, 1사이클 끝에서 회복한 것으로 추정한다. 8B는 0.85사이클 뒤 학습을 멈췄다.",
+    "학습 전 8B의 재현율 98.3은 거의 모든 조각을 결함으로 답한 결과(오진 374건). 정밀도·재현율·상자 적중은 기록이 있는 지점만 그렸다."]):
+    o.append(text(60, 1110 + i * 28, '※ ' + s, 16, T2))
+save('사이클별_정확도_변화', o, W, 1220)
+
+# 2) 팀 도면 최종 비교
+W, H = 1600, 640
+t = d['team']
+o = [text(60, 50, '팀 도면에서 본 최종 모델: 위치까지 맞힌 F1 (%)', 30, bold=True),
+     text(60, 82, '진한 막대 = 최종 모델 · 연한 막대 = 채택하지 않은 비교 모델 · 회색 막대 = 팀 도면을 배우기 전 모델', 17, T2)]
+for i, (key, title) in enumerate([('val_cad2', 'val_cad2 · 모델을 고를 때 쓴 검증 자료 (690조각)'), ('test_cad2', 'test_cad2 · 마지막에 한 번만 잰 시험 자료 (144조각)')]):
+    px, y = 60 + i * 780, 140
+    o.append(text(px, y, title, 19, bold=True)); y += 22
+    bx, bw = px + 175, 440
+    for m in ('4B', '2B'):
+        y += 16; o.append(text(px, y + 20, m, 20, SIZE[m] if False else T1, bold=True))
+        for row in t[key][m]:
+            n, v = row[0], row[1]; fin = '최종' in n
+            c = '#b4bac3' if n.startswith('이전') else SIZE[m]
+            o.append(text(bx - 10, y + 20, n, 15, T1, 'end', bold=fin))
+            w = v / 100 * bw
+            o.append(f'<path d="M{bx} {y+2}h{w-4:.1f}q4 0 4 4v18q0 4 -4 4h-{w-4:.1f}z" fill="{c}"' + ('' if fin or n.startswith('이전') else ' opacity=".4"') + '/>')
+            lx = bx + w
+            if len(row) == 4:
+                a, b = bx + row[2] / 100 * bw, bx + row[3] / 100 * bw
+                o.append(f'<path d="M{a:.1f} {y+15}H{b:.1f}M{a:.1f} {y+9}v12M{b:.1f} {y+9}v12" stroke="{T1}" stroke-width="1.5" fill="none"/>'); lx = b
+            o.append(text(lx + 10, y + 21, f'{v:.1f}', 17, bold=fin)); y += 38
+    o.append(f'<line x1="{bx}" y1="165" x2="{bx}" y2="{y}" stroke="#9aa1ab"/>')
+for i, s in enumerate(["가는 선은 품번 묶음 95% 신뢰구간(test_cad2). 품번이 9개뿐이고 두 자료에서 4B·2B 순서가 반대라, 4B와 2B 중 어느 쪽이 나은지는 단정할 수 없다.",
+                       "val_cad2는 여러 모델을 비교해 고르는 데 썼으므로 최종 4B의 점수가 실제보다 조금 높게 잡혔을 수 있다."]):
+    o.append(text(60, 578 + i * 28, '※ ' + s, 16, T2))
+save('팀도면_최종비교', o, W, H)
 print('ok')

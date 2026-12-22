@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">점수를 올린 것은 반복이 아니라 새로운 종류의 자료였다</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">왼쪽과 오른쪽은 시험 자료와 재는 방법이 달라 숫자끼리 직접 비교하지 않고, 오른 폭의 차이만 본다</text>
+<text x="60.0" y="160.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">같은 자료로 더 반복했을 때 (4B)</text>
+<text x="60.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">일반 도면 F1 (val_clean)</text>
+<line x1="110.0" y1="590.0" x2="720.0" y2="590.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="596.0" font-size="16" fill="#5b6470" text-anchor="end">0</text>
+<line x1="110.0" y1="514.0" x2="720.0" y2="514.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="520.0" font-size="16" fill="#5b6470" text-anchor="end">20</text>
+<line x1="110.0" y1="438.0" x2="720.0" y2="438.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="444.0" font-size="16" fill="#5b6470" text-anchor="end">40</text>
+<line x1="110.0" y1="362.0" x2="720.0" y2="362.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="368.0" font-size="16" fill="#5b6470" text-anchor="end">60</text>
+<line x1="110.0" y1="286.0" x2="720.0" y2="286.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="292.0" font-size="16" fill="#5b6470" text-anchor="end">80</text>
+<line x1="110.0" y1="210.0" x2="720.0" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="100.0" y="216.0" font-size="16" fill="#5b6470" text-anchor="end">100</text>
+<line x1="166.9" y1="292.5" x2="370.3" y2="306.9" stroke="#f47230" stroke-width="3.5"/>
+<line x1="370.3" y1="306.9" x2="569.5" y2="291.7" stroke="#f47230" stroke-width="3.5"/>
+<line x1="569.5" y1="291.7" x2="663.1" y2="299.7" stroke="#f47230" stroke-width="3.5"/>
+<circle cx="166.9" cy="292.5" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="166.9" y="274.5" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">78.3</text>
+<text x="166.9" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">1.04</text>
+<circle cx="370.3" cy="306.9" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="370.3" y="288.9" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">74.5</text>
+<text x="370.3" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">1.54</text>
+<circle cx="569.5" cy="291.7" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="569.5" y="273.7" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">78.5</text>
+<text x="569.5" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">2.03</text>
+<circle cx="663.1" cy="299.7" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
+<text x="663.1" y="281.7" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">76.4</text>
+<text x="663.1" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">2.26</text>
+<text x="415.0" y="646.0" font-size="17" fill="#5b6470" text-anchor="middle">같은 자료(build9)를 본 사이클 수</text>
+<rect x="60.0" y="672.0" width="660.0" height="56.0" rx="8" fill="#f3f5f8" stroke="none" stroke-width="0"/>
+<text x="390.0" y="708.0" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">약 1사이클을 더 돌려도 +0.2점</text>
+<text x="840.0" y="160.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">본 적 없던 팀 도면을 자료에 넣었을 때</text>
+<text x="840.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">팀 도면 위치 F1 (val_cad2)</text>
+<line x1="890.0" y1="590.0" x2="1540.0" y2="590.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="596.0" font-size="16" fill="#5b6470" text-anchor="end">0</text>
+<line x1="890.0" y1="514.0" x2="1540.0" y2="514.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="520.0" font-size="16" fill="#5b6470" text-anchor="end">20</text>
+<line x1="890.0" y1="438.0" x2="1540.0" y2="438.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="444.0" font-size="16" fill="#5b6470" text-anchor="end">40</text>
+<line x1="890.0" y1="362.0" x2="1540.0" y2="362.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="368.0" font-size="16" fill="#5b6470" text-anchor="end">60</text>
+<line x1="890.0" y1="286.0" x2="1540.0" y2="286.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="292.0" font-size="16" fill="#5b6470" text-anchor="end">80</text>
+<line x1="890.0" y1="210.0" x2="1540.0" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="880.0" y="216.0" font-size="16" fill="#5b6470" text-anchor="end">100</text>
+<path d="M963 590.0v-129.1q0 -5 5 -5h78q5 0 5 5v129.1z" fill="#aeb5bf"/>
+<text x="1007.0" y="443.9" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">35.3</text>
+<text x="1007.0" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">넣기 전</text>
+<path d="M1059 590.0v-286.5q0 -5 5 -5h78q5 0 5 5v286.5z" fill="#f47230"/>
+<text x="1103.0" y="286.5" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">76.7</text>
+<text x="1103.0" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">넣은 뒤</text>
+<text x="1055.0" y="646.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">4B</text>
+<path d="M1283 590.0v-111.7q0 -5 5 -5h78q5 0 5 5v111.7z" fill="#aeb5bf"/>
+<text x="1327.0" y="461.3" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">30.7</text>
+<text x="1327.0" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">넣기 전</text>
+<path d="M1379 590.0v-272.4q0 -5 5 -5h78q5 0 5 5v272.4z" fill="#257de0"/>
+<text x="1423.0" y="300.6" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">73.0</text>
+<text x="1423.0" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">넣은 뒤</text>
+<text x="1375.0" y="646.0" font-size="21" fill="#1f2328" text-anchor="middle" font-weight="700">2B</text>
+<rect x="840.0" y="672.0" width="700.0" height="56.0" rx="8" fill="#f3f5f8" stroke="none" stroke-width="0"/>
+<text x="1190.0" y="708.0" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">4B +41.3점, 2B +42.3점</text></svg>
