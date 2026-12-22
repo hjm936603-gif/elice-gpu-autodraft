@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1334" viewBox="0 0 1600 1334" font-family="Noto Sans CJK KR, Noto Sans CJK SC, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1600" height="1334" fill="#fff"/>
+<text x="60" y="52" font-size="30" font-weight="700" fill="#1f2328">학습 전(0사이클)부터 사이클이 늘 때의 정확도 변화 (모델별)</text>
+<text x="60" y="88" font-size="17" fill="#6b7280">가로축 = 누적 학습 사이클(서로 다른 학습 자료의 사이클을 이어서 더한 값) · 값 = 같은 검증 자료 val_clean 507조각</text>
+<text x="60" y="114" font-size="17" fill="#6b7280">2B: 0~3 = PC 학습(3 = run6 실측), 4 = 엘리스 1판(build9), 5 = 엘리스 2판(build10) · 4B: build8 1.25 + build9 2.26 · 8B: build8 0.85</text>
+<line x1="60" y1="150" x2="88" y2="150" stroke="#257de0" stroke-width="3"/><circle cx="74" cy="150" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="96" y="156" font-size="17" fill="#1f2328">2B</text>
+<line x1="136" y1="150" x2="164" y2="150" stroke="#f47230" stroke-width="3"/><circle cx="150" cy="150" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="172" y="156" font-size="17" fill="#1f2328">4B</text>
+<line x1="212" y1="150" x2="240" y2="150" stroke="#00b894" stroke-width="3"/><circle cx="226" cy="150" r="5" fill="#00b894" stroke="#fff" stroke-width="2"/><text x="248" y="156" font-size="17" fill="#1f2328">8B</text>
+<line x1="288" y1="150" x2="316" y2="150" stroke="#8e5bd9" stroke-width="3"/><circle cx="302" cy="150" r="5" fill="#8e5bd9" stroke="#fff" stroke-width="2"/><text x="324" y="156" font-size="17" fill="#1f2328">2B 이어</text>
+<line x1="402" y1="150" x2="430" y2="150" stroke="#d6336c" stroke-width="3"/><circle cx="416" cy="150" r="5" fill="#d6336c" stroke="#fff" stroke-width="2"/><text x="438" y="156" font-size="17" fill="#1f2328">2B 합침</text>
+<line x1="516" y1="150" x2="544" y2="150" stroke="#8c564b" stroke-width="3"/><circle cx="530" cy="150" r="5" fill="#8c564b" stroke="#fff" stroke-width="2"/><text x="552" y="156" font-size="17" fill="#1f2328">4B 이어</text>
+<line x1="630" y1="150" x2="658" y2="150" stroke="#f783ac" stroke-width="3"/><circle cx="644" cy="150" r="5" fill="#f783ac" stroke="#fff" stroke-width="2"/><text x="666" y="156" font-size="17" fill="#1f2328">P2 팔A</text>
+<line x1="744" y1="150" x2="772" y2="150" stroke="#6c757d" stroke-width="3"/><circle cx="758" cy="150" r="5" fill="#6c757d" stroke="#fff" stroke-width="2"/><text x="780" y="156" font-size="17" fill="#1f2328">P2 팔B</text>
+<line x1="858" y1="150" x2="886" y2="150" stroke="#e0a100" stroke-width="3"/><circle cx="872" cy="150" r="5" fill="#e0a100" stroke="#fff" stroke-width="2"/><text x="894" y="156" font-size="17" fill="#1f2328">4B U5b</text>
+<line x1="972" y1="150" x2="1000" y2="150" stroke="#0b7285" stroke-width="3"/><circle cx="986" cy="150" r="5" fill="#0b7285" stroke="#fff" stroke-width="2"/><text x="1008" y="156" font-size="17" fill="#1f2328">2B U5b</text>
+<line x1="1086" y1="150" x2="1114" y2="150" stroke="#c92a2a" stroke-width="3"/><circle cx="1100" cy="150" r="5" fill="#c92a2a" stroke="#fff" stroke-width="2"/><text x="1122" y="156" font-size="17" fill="#1f2328">4B 평균</text>
+<line x1="1200" y1="150" x2="1228" y2="150" stroke="#4263eb" stroke-width="3"/><circle cx="1214" cy="150" r="5" fill="#4263eb" stroke="#fff" stroke-width="2"/><text x="1236" y="156" font-size="17" fill="#1f2328">2B 평균</text>
+<line x1="1314" y1="150" x2="1342" y2="150" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="1328" cy="150" r="5" fill="#fff" stroke="#6b7280" stroke-width="2.5"/><text x="1350" y="156" font-size="17" fill="#1f2328">추정</text>
+<text x="90" y="184" font-size="20" font-weight="700" fill="#1f2328">F1 (%) — 종합 점수</text>
+<line x1="90" y1="540.0" x2="750" y2="540.0" stroke="#e5e7eb"/><text x="82" y="545.0" font-size="14" fill="#6b7280" text-anchor="end">10</text>
+<line x1="90" y1="497.5" x2="750" y2="497.5" stroke="#e5e7eb"/><text x="82" y="502.5" font-size="14" fill="#6b7280" text-anchor="end">20</text>
+<line x1="90" y1="455.0" x2="750" y2="455.0" stroke="#e5e7eb"/><text x="82" y="460.0" font-size="14" fill="#6b7280" text-anchor="end">30</text>
+<line x1="90" y1="412.5" x2="750" y2="412.5" stroke="#e5e7eb"/><text x="82" y="417.5" font-size="14" fill="#6b7280" text-anchor="end">40</text>
+<line x1="90" y1="370.0" x2="750" y2="370.0" stroke="#e5e7eb"/><text x="82" y="375.0" font-size="14" fill="#6b7280" text-anchor="end">50</text>
+<line x1="90" y1="327.5" x2="750" y2="327.5" stroke="#e5e7eb"/><text x="82" y="332.5" font-size="14" fill="#6b7280" text-anchor="end">60</text>
+<line x1="90" y1="285.0" x2="750" y2="285.0" stroke="#e5e7eb"/><text x="82" y="290.0" font-size="14" fill="#6b7280" text-anchor="end">70</text>
+<line x1="90" y1="242.5" x2="750" y2="242.5" stroke="#e5e7eb"/><text x="82" y="247.5" font-size="14" fill="#6b7280" text-anchor="end">80</text>
+<line x1="90" y1="200.0" x2="750" y2="200.0" stroke="#e5e7eb"/><text x="82" y="205.0" font-size="14" fill="#6b7280" text-anchor="end">90</text>
+<text x="90.0" y="562" font-size="14" fill="#6b7280" text-anchor="middle">학습 전</text>
+<text x="184.3" y="562" font-size="14" fill="#6b7280" text-anchor="middle">1사이클</text>
+<text x="278.6" y="562" font-size="14" fill="#6b7280" text-anchor="middle">2사이클</text>
+<text x="372.9" y="562" font-size="14" fill="#6b7280" text-anchor="middle">3사이클</text>
+<text x="467.1" y="562" font-size="14" fill="#6b7280" text-anchor="middle">4사이클</text>
+<text x="561.4" y="562" font-size="14" fill="#6b7280" text-anchor="middle">5사이클</text>
+<text x="655.7" y="562" font-size="14" fill="#6b7280" text-anchor="middle">6사이클</text>
+<line x1="420.0" y1="200" x2="420.0" y2="540" stroke="#c4c9d0" stroke-dasharray="3 4"/><text x="414.0" y="532" font-size="12" fill="#6b7280" text-anchor="end">2B: PC</text><text x="426.0" y="532" font-size="12" fill="#6b7280">2B: 엘리스</text>
+<text x="714.2" y="562" font-size="14" fill="#6b7280" text-anchor="middle">평균</text>
+<text x="104.0" y="426.0" font-size="14" font-weight="700" fill="#00b894">8B 38.0</text>
+<text x="104.0" y="465.9" font-size="14" font-weight="700" fill="#f47230">4B 28.6</text>
+<text x="104.0" y="483.9" font-size="14" font-weight="700" fill="#257de0">2B 25.4</text>
+<line x1="90.0" y1="474.6" x2="184.3" y2="284.1" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="184.3" y1="284.1" x2="278.6" y2="279.5" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="278.6" y1="279.5" x2="372.9" y2="274.8" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="372.9" y1="274.8" x2="467.1" y2="284.1" stroke="#257de0" stroke-width="2.5"/>
+<line x1="467.1" y1="284.1" x2="535.0" y2="360.6" stroke="#257de0" stroke-width="2.5"/>
+<line x1="535.0" y1="360.6" x2="561.4" y2="278.6" stroke="#257de0" stroke-width="2.5"/>
+<line x1="90.0" y1="460.9" x2="207.9" y2="297.8" stroke="#f47230" stroke-width="2.5"/>
+<line x1="207.9" y1="297.8" x2="259.7" y2="278.6" stroke="#f47230" stroke-width="2.5"/>
+<line x1="259.7" y1="278.6" x2="305.9" y2="249.7" stroke="#f47230" stroke-width="2.5"/>
+<line x1="305.9" y1="249.7" x2="353.1" y2="265.9" stroke="#f47230" stroke-width="2.5"/>
+<line x1="353.1" y1="265.9" x2="399.3" y2="248.9" stroke="#f47230" stroke-width="2.5"/>
+<line x1="399.3" y1="248.9" x2="420.9" y2="257.8" stroke="#f47230" stroke-width="2.5"/>
+<line x1="90.0" y1="421.0" x2="170.1" y2="291.0" stroke="#00b894" stroke-width="2.5"/>
+<line x1="372.9" y1="274.8" x2="467.1" y2="274.4" stroke="#8e5bd9" stroke-width="2.5"/>
+<line x1="561.4" y1="271.4" x2="655.7" y2="265.9" stroke="#d6336c" stroke-width="2.5"/>
+<line x1="399.3" y1="248.9" x2="493.5" y2="241.6" stroke="#8c564b" stroke-width="2.5"/>
+<line x1="493.5" y1="241.6" x2="587.8" y2="254.8" stroke="#8c564b" stroke-width="2.5"/>
+<line x1="493.5" y1="241.6" x2="587.8" y2="269.7" stroke="#e0a100" stroke-width="2.5"/>
+<line x1="561.4" y1="271.4" x2="632.1" y2="280.8" stroke="#0b7285" stroke-width="2.5"/>
+<circle cx="372.9" cy="274.8" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<circle cx="467.1" cy="274.4" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<text x="445.1" y="264.4" font-size="13" fill="#1f2328" text-anchor="start">2B 이어 72.5</text>
+<circle cx="561.4" cy="271.4" r="6" fill="#d6336c" stroke="#fff" stroke-width="2"/>
+<text x="547.4" y="293.4" font-size="13" fill="#1f2328" text-anchor="end">2B 합침 73.2</text>
+<circle cx="655.7" cy="265.9" r="6" fill="#d6336c" stroke="#fff" stroke-width="2"/>
+<line x1="655.7" y1="265.9" x2="653.7" y2="284.9" stroke="#9aa1ab" stroke-width="1"/>
+<text x="645.7" y="297.9" font-size="13" fill="#1f2328" text-anchor="start">2B 합침 74.5</text>
+<circle cx="399.3" cy="248.9" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<circle cx="493.5" cy="241.6" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<text x="502.5" y="232.6" font-size="13" fill="#1f2328" text-anchor="start">4B 이어 80.2</text>
+<circle cx="587.8" cy="254.8" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<line x1="587.8" y1="254.8" x2="581.8" y2="216.8" stroke="#9aa1ab" stroke-width="1"/>
+<text x="573.8" y="212.8" font-size="13" fill="#1f2328" text-anchor="start">4B 이어 77.1</text>
+<circle cx="608.6" cy="259.1" r="6" fill="#f783ac" stroke="#fff" stroke-width="2"/>
+<line x1="608.6" y1="259.1" x2="633.6" y2="222.1" stroke="#9aa1ab" stroke-width="1"/>
+<text x="636.6" y="227.1" font-size="13" fill="#1f2328" text-anchor="start">P2 팔A 76.1</text>
+<circle cx="608.6" cy="261.2" r="6" fill="#6c757d" stroke="#fff" stroke-width="2"/>
+<line x1="608.6" y1="261.2" x2="643.6" y2="242.2" stroke="#9aa1ab" stroke-width="1"/>
+<text x="646.6" y="247.2" font-size="13" fill="#1f2328" text-anchor="start">P2 팔B 75.6</text>
+<circle cx="493.5" cy="241.6" r="6" fill="#e0a100" stroke="#fff" stroke-width="2"/>
+<circle cx="587.8" cy="269.7" r="6" fill="#e0a100" stroke="#fff" stroke-width="2"/>
+<line x1="587.8" y1="269.7" x2="589.8" y2="302.7" stroke="#9aa1ab" stroke-width="1"/>
+<text x="581.8" y="315.7" font-size="13" fill="#1f2328" text-anchor="start">4B U5b 73.6</text>
+<circle cx="561.4" cy="271.4" r="6" fill="#0b7285" stroke="#fff" stroke-width="2"/>
+<circle cx="632.1" cy="280.8" r="6" fill="#0b7285" stroke="#fff" stroke-width="2"/>
+<line x1="632.1" y1="280.8" x2="663.1" y2="321.8" stroke="#9aa1ab" stroke-width="1"/>
+<text x="666.1" y="326.8" font-size="13" fill="#1f2328" text-anchor="start">2B U5b 71.0</text>
+<circle cx="90.0" cy="474.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="184.3" cy="284.1" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="175.3" y="275.1" font-size="13" fill="#1f2328" text-anchor="end">2B 70.2(추정)</text>
+<circle cx="278.6" cy="279.5" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="287.6" y="298.5" font-size="13" fill="#1f2328" text-anchor="start">2B 71.3(추정)</text>
+<circle cx="372.9" cy="274.8" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="381.9" y="293.8" font-size="13" fill="#1f2328" text-anchor="start">2B 72.4</text>
+<circle cx="467.1" cy="284.1" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="458.1" y="308.1" font-size="13" fill="#1f2328" text-anchor="end">2B 70.2</text>
+<circle cx="535.0" cy="360.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="523.0" y="374.6" font-size="13" fill="#1f2328" text-anchor="end">2B 52.2</text>
+<circle cx="561.4" cy="278.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<line x1="561.4" y1="278.6" x2="579.4" y2="321.6" stroke="#9aa1ab" stroke-width="1"/>
+<text x="571.4" y="334.6" font-size="13" fill="#1f2328" text-anchor="start">2B 71.5</text>
+<circle cx="90.0" cy="460.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="207.9" cy="297.8" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="216.9" y="316.8" font-size="13" fill="#1f2328" text-anchor="start">4B 67.0</text>
+<circle cx="259.7" cy="278.6" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="268.7" y="269.6" font-size="13" fill="#1f2328" text-anchor="start">4B 71.5</text>
+<circle cx="305.9" cy="249.7" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="314.9" y="240.7" font-size="13" fill="#1f2328" text-anchor="start">4B 78.3</text>
+<circle cx="353.1" cy="265.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="344.1" y="284.9" font-size="13" fill="#1f2328" text-anchor="end">4B 74.5</text>
+<circle cx="399.3" cy="248.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="408.3" y="239.9" font-size="13" fill="#1f2328" text-anchor="start">4B 78.5</text>
+<circle cx="420.9" cy="257.8" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="411.9" y="268.8" font-size="13" fill="#1f2328" text-anchor="end">4B 76.4</text>
+<circle cx="90.0" cy="421.0" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="170.1" cy="291.0" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<text x="161.1" y="310.0" font-size="13" fill="#1f2328" text-anchor="end">8B 68.6</text>
+<circle cx="698.1" cy="258.6" r="6" fill="#c92a2a" stroke="#fff" stroke-width="2"/>
+<line x1="698.1" y1="258.6" x2="723.1" y2="217.6" stroke="#9aa1ab" stroke-width="1"/>
+<text x="726.1" y="222.6" font-size="13" fill="#1f2328" text-anchor="start">4B 평균 76.2</text>
+<circle cx="731.1" cy="261.2" r="6" fill="#4263eb" stroke="#fff" stroke-width="2"/>
+<line x1="731.1" y1="261.2" x2="719.1" y2="272.2" stroke="#9aa1ab" stroke-width="1"/>
+<text x="711.1" y="285.2" font-size="13" fill="#1f2328" text-anchor="start">2B 평균 75.6</text>
+<text x="850" y="184" font-size="20" font-weight="700" fill="#1f2328">정밀도 (%)</text>
+<line x1="850" y1="540.0" x2="1510" y2="540.0" stroke="#e5e7eb"/><text x="842" y="545.0" font-size="14" fill="#6b7280" text-anchor="end">10</text>
+<line x1="850" y1="502.2" x2="1510" y2="502.2" stroke="#e5e7eb"/><text x="842" y="507.2" font-size="14" fill="#6b7280" text-anchor="end">20</text>
+<line x1="850" y1="464.4" x2="1510" y2="464.4" stroke="#e5e7eb"/><text x="842" y="469.4" font-size="14" fill="#6b7280" text-anchor="end">30</text>
+<line x1="850" y1="426.7" x2="1510" y2="426.7" stroke="#e5e7eb"/><text x="842" y="431.7" font-size="14" fill="#6b7280" text-anchor="end">40</text>
+<line x1="850" y1="388.9" x2="1510" y2="388.9" stroke="#e5e7eb"/><text x="842" y="393.9" font-size="14" fill="#6b7280" text-anchor="end">50</text>
+<line x1="850" y1="351.1" x2="1510" y2="351.1" stroke="#e5e7eb"/><text x="842" y="356.1" font-size="14" fill="#6b7280" text-anchor="end">60</text>
+<line x1="850" y1="313.3" x2="1510" y2="313.3" stroke="#e5e7eb"/><text x="842" y="318.3" font-size="14" fill="#6b7280" text-anchor="end">70</text>
+<line x1="850" y1="275.6" x2="1510" y2="275.6" stroke="#e5e7eb"/><text x="842" y="280.6" font-size="14" fill="#6b7280" text-anchor="end">80</text>
+<line x1="850" y1="237.8" x2="1510" y2="237.8" stroke="#e5e7eb"/><text x="842" y="242.8" font-size="14" fill="#6b7280" text-anchor="end">90</text>
+<line x1="850" y1="200.0" x2="1510" y2="200.0" stroke="#e5e7eb"/><text x="842" y="205.0" font-size="14" fill="#6b7280" text-anchor="end">100</text>
+<text x="850.0" y="562" font-size="14" fill="#6b7280" text-anchor="middle">학습 전</text>
+<text x="944.3" y="562" font-size="14" fill="#6b7280" text-anchor="middle">1사이클</text>
+<text x="1038.6" y="562" font-size="14" fill="#6b7280" text-anchor="middle">2사이클</text>
+<text x="1132.9" y="562" font-size="14" fill="#6b7280" text-anchor="middle">3사이클</text>
+<text x="1227.1" y="562" font-size="14" fill="#6b7280" text-anchor="middle">4사이클</text>
+<text x="1321.4" y="562" font-size="14" fill="#6b7280" text-anchor="middle">5사이클</text>
+<text x="1415.7" y="562" font-size="14" fill="#6b7280" text-anchor="middle">6사이클</text>
+<line x1="1180.0" y1="200" x2="1180.0" y2="540" stroke="#c4c9d0" stroke-dasharray="3 4"/><text x="1174.0" y="532" font-size="12" fill="#6b7280" text-anchor="end">2B: PC</text><text x="1186.0" y="532" font-size="12" fill="#6b7280">2B: 엘리스</text>
+<text x="864.0" y="494.0" font-size="14" font-weight="700" fill="#00b894">8B 23.5</text>
+<text x="864.0" y="512.0" font-size="14" font-weight="700" fill="#257de0">2B 20.5</text>
+<text x="864.0" y="530.0" font-size="14" font-weight="700" fill="#f47230">4B 20.4</text>
+<line x1="850.0" y1="500.3" x2="944.3" y2="268.8" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="944.3" y1="268.8" x2="1038.6" y2="257.4" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="1038.6" y1="257.4" x2="1132.9" y2="246.1" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="1132.9" y1="246.1" x2="1227.1" y2="268.8" stroke="#257de0" stroke-width="2.5"/>
+<line x1="1227.1" y1="268.8" x2="1295.0" y2="217.0" stroke="#257de0" stroke-width="2.5"/>
+<line x1="1295.0" y1="217.0" x2="1321.4" y2="234.8" stroke="#257de0" stroke-width="2.5"/>
+<line x1="850.0" y1="500.7" x2="967.9" y2="272.9" stroke="#f47230" stroke-width="2.5"/>
+<line x1="967.9" y1="272.9" x2="1019.7" y2="334.5" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1019.7" y1="334.5" x2="1065.9" y2="237.8" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1065.9" y1="237.8" x2="1113.1" y2="302.0" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1113.1" y1="302.0" x2="1159.3" y2="285.0" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1159.3" y1="285.0" x2="1180.9" y2="302.4" stroke="#f47230" stroke-width="2.5"/>
+<line x1="850.0" y1="489.0" x2="930.1" y2="273.7" stroke="#00b894" stroke-width="2.5"/>
+<line x1="1132.9" y1="246.1" x2="1227.1" y2="256.3" stroke="#8e5bd9" stroke-width="2.5"/>
+<line x1="1159.3" y1="285.0" x2="1253.5" y2="284.6" stroke="#8c564b" stroke-width="2.5"/>
+<circle cx="1132.9" cy="246.1" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<circle cx="1227.1" cy="256.3" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<text x="1218.1" y="275.3" font-size="13" fill="#1f2328" text-anchor="end">2B 이어 85.1</text>
+<circle cx="1321.4" cy="271.0" r="6" fill="#d6336c" stroke="#fff" stroke-width="2"/>
+<text x="1330.4" y="290.0" font-size="13" fill="#1f2328" text-anchor="start">2B 합침 81.2</text>
+<circle cx="1159.3" cy="285.0" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<circle cx="1253.5" cy="284.6" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<text x="1262.5" y="258.6" font-size="13" fill="#1f2328" text-anchor="start">4B 이어 77.6</text>
+<circle cx="1368.6" cy="267.2" r="6" fill="#f783ac" stroke="#fff" stroke-width="2"/>
+<text x="1368.6" y="310.2" font-size="13" fill="#1f2328" text-anchor="middle">P2 팔A 82.2</text>
+<circle cx="1368.6" cy="253.3" r="6" fill="#6c757d" stroke="#fff" stroke-width="2"/>
+<text x="1377.6" y="244.3" font-size="13" fill="#1f2328" text-anchor="start">P2 팔B 85.9</text>
+<circle cx="850.0" cy="500.3" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="944.3" cy="268.8" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="935.3" y="259.8" font-size="13" fill="#1f2328" text-anchor="end">2B 81.8(추정)</text>
+<circle cx="1038.6" cy="257.4" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1029.6" y="248.4" font-size="13" fill="#1f2328" text-anchor="end">2B 84.8(추정)</text>
+<circle cx="1132.9" cy="246.1" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1141.9" y="237.1" font-size="13" fill="#1f2328" text-anchor="start">2B 87.8</text>
+<circle cx="1227.1" cy="268.8" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1236.1" y="304.8" font-size="13" fill="#1f2328" text-anchor="start">2B 81.8</text>
+<circle cx="1295.0" cy="217.0" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1304.0" y="208.0" font-size="13" fill="#1f2328" text-anchor="start">2B 95.5</text>
+<circle cx="1321.4" cy="234.8" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1330.4" y="225.8" font-size="13" fill="#1f2328" text-anchor="start">2B 90.8</text>
+<circle cx="850.0" cy="500.7" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="967.9" cy="272.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="976.9" y="291.9" font-size="13" fill="#1f2328" text-anchor="start">4B 80.7</text>
+<circle cx="1019.7" cy="334.5" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1028.7" y="325.5" font-size="13" fill="#1f2328" text-anchor="start">4B 64.4</text>
+<circle cx="1065.9" cy="237.8" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1074.9" y="228.8" font-size="13" fill="#1f2328" text-anchor="start">4B 90.0</text>
+<circle cx="1113.1" cy="302.0" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1104.1" y="293.0" font-size="13" fill="#1f2328" text-anchor="end">4B 73.0</text>
+<circle cx="1159.3" cy="285.0" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1159.3" y="328.0" font-size="13" fill="#1f2328" text-anchor="middle">4B 77.5</text>
+<circle cx="1180.9" cy="302.4" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1189.9" y="321.4" font-size="13" fill="#1f2328" text-anchor="start">4B 72.9</text>
+<circle cx="850.0" cy="489.0" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="930.1" cy="273.7" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<text x="921.1" y="292.7" font-size="13" fill="#1f2328" text-anchor="end">8B 80.5</text>
+<text x="90" y="634" font-size="20" font-weight="700" fill="#1f2328">재현율 (%)</text>
+<line x1="90" y1="990.0" x2="750" y2="990.0" stroke="#e5e7eb"/><text x="82" y="995.0" font-size="14" fill="#6b7280" text-anchor="end">20</text>
+<line x1="90" y1="947.5" x2="750" y2="947.5" stroke="#e5e7eb"/><text x="82" y="952.5" font-size="14" fill="#6b7280" text-anchor="end">30</text>
+<line x1="90" y1="905.0" x2="750" y2="905.0" stroke="#e5e7eb"/><text x="82" y="910.0" font-size="14" fill="#6b7280" text-anchor="end">40</text>
+<line x1="90" y1="862.5" x2="750" y2="862.5" stroke="#e5e7eb"/><text x="82" y="867.5" font-size="14" fill="#6b7280" text-anchor="end">50</text>
+<line x1="90" y1="820.0" x2="750" y2="820.0" stroke="#e5e7eb"/><text x="82" y="825.0" font-size="14" fill="#6b7280" text-anchor="end">60</text>
+<line x1="90" y1="777.5" x2="750" y2="777.5" stroke="#e5e7eb"/><text x="82" y="782.5" font-size="14" fill="#6b7280" text-anchor="end">70</text>
+<line x1="90" y1="735.0" x2="750" y2="735.0" stroke="#e5e7eb"/><text x="82" y="740.0" font-size="14" fill="#6b7280" text-anchor="end">80</text>
+<line x1="90" y1="692.5" x2="750" y2="692.5" stroke="#e5e7eb"/><text x="82" y="697.5" font-size="14" fill="#6b7280" text-anchor="end">90</text>
+<line x1="90" y1="650.0" x2="750" y2="650.0" stroke="#e5e7eb"/><text x="82" y="655.0" font-size="14" fill="#6b7280" text-anchor="end">100</text>
+<text x="90.0" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">학습 전</text>
+<text x="184.3" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">1사이클</text>
+<text x="278.6" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">2사이클</text>
+<text x="372.9" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">3사이클</text>
+<text x="467.1" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">4사이클</text>
+<text x="561.4" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">5사이클</text>
+<text x="655.7" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">6사이클</text>
+<line x1="420.0" y1="650" x2="420.0" y2="990" stroke="#c4c9d0" stroke-dasharray="3 4"/><text x="414.0" y="982" font-size="12" fill="#6b7280" text-anchor="end">2B: PC</text><text x="426.0" y="982" font-size="12" fill="#6b7280">2B: 엘리스</text>
+<text x="104.0" y="662.2" font-size="14" font-weight="700" fill="#00b894">8B 98.3</text>
+<text x="104.0" y="876.4" font-size="14" font-weight="700" fill="#f47230">4B 47.9</text>
+<text x="104.0" y="938.5" font-size="14" font-weight="700" fill="#257de0">2B 33.3</text>
+<line x1="90.0" y1="933.5" x2="184.3" y2="813.6" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="184.3" y1="813.6" x2="278.6" y2="813.6" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="278.6" y1="813.6" x2="372.9" y2="813.6" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="372.9" y1="813.6" x2="467.1" y2="813.6" stroke="#257de0" stroke-width="2.5"/>
+<line x1="467.1" y1="813.6" x2="535.0" y2="922.4" stroke="#257de0" stroke-width="2.5"/>
+<line x1="535.0" y1="922.4" x2="561.4" y2="824.2" stroke="#257de0" stroke-width="2.5"/>
+<line x1="90.0" y1="871.4" x2="207.9" y2="831.5" stroke="#f47230" stroke-width="2.5"/>
+<line x1="207.9" y1="831.5" x2="259.7" y2="733.7" stroke="#f47230" stroke-width="2.5"/>
+<line x1="259.7" y1="733.7" x2="305.9" y2="780.9" stroke="#f47230" stroke-width="2.5"/>
+<line x1="305.9" y1="780.9" x2="353.1" y2="751.6" stroke="#f47230" stroke-width="2.5"/>
+<line x1="353.1" y1="751.6" x2="399.3" y2="737.1" stroke="#f47230" stroke-width="2.5"/>
+<line x1="399.3" y1="737.1" x2="420.9" y2="733.7" stroke="#f47230" stroke-width="2.5"/>
+<line x1="90.0" y1="657.2" x2="170.1" y2="820.9" stroke="#00b894" stroke-width="2.5"/>
+<line x1="372.9" y1="813.6" x2="467.1" y2="806.4" stroke="#8e5bd9" stroke-width="2.5"/>
+<line x1="399.3" y1="737.1" x2="493.5" y2="722.7" stroke="#8c564b" stroke-width="2.5"/>
+<circle cx="372.9" cy="813.6" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<circle cx="467.1" cy="806.4" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<text x="458.1" y="797.4" font-size="13" fill="#1f2328" text-anchor="end">2B 이어 63.2</text>
+<circle cx="561.4" cy="791.5" r="6" fill="#d6336c" stroke="#fff" stroke-width="2"/>
+<text x="552.4" y="782.5" font-size="13" fill="#1f2328" text-anchor="end">2B 합침 66.7</text>
+<circle cx="399.3" cy="737.1" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<circle cx="493.5" cy="722.7" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<text x="502.5" y="713.7" font-size="13" fill="#1f2328" text-anchor="start">4B 이어 82.9</text>
+<circle cx="608.6" cy="773.7" r="6" fill="#f783ac" stroke="#fff" stroke-width="2"/>
+<text x="617.6" y="764.7" font-size="13" fill="#1f2328" text-anchor="start">P2 팔A 70.9</text>
+<circle cx="608.6" cy="788.1" r="6" fill="#6c757d" stroke="#fff" stroke-width="2"/>
+<text x="617.6" y="807.1" font-size="13" fill="#1f2328" text-anchor="start">P2 팔B 67.5</text>
+<circle cx="90.0" cy="933.5" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="184.3" cy="813.6" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="175.3" y="804.6" font-size="13" fill="#1f2328" text-anchor="end">2B 61.5(추정)</text>
+<circle cx="278.6" cy="813.6" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="269.6" y="787.6" font-size="13" fill="#1f2328" text-anchor="end">2B 61.5(추정)</text>
+<circle cx="372.9" cy="813.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="363.9" y="804.6" font-size="13" fill="#1f2328" text-anchor="end">2B 61.5</text>
+<circle cx="467.1" cy="813.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="476.1" y="832.6" font-size="13" fill="#1f2328" text-anchor="start">2B 61.5</text>
+<circle cx="535.0" cy="922.4" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="544.0" y="913.4" font-size="13" fill="#1f2328" text-anchor="start">2B 35.9</text>
+<circle cx="561.4" cy="824.2" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="552.4" y="815.2" font-size="13" fill="#1f2328" text-anchor="end">2B 59.0</text>
+<circle cx="90.0" cy="871.4" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="207.9" cy="831.5" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="216.9" y="850.5" font-size="13" fill="#1f2328" text-anchor="start">4B 57.3</text>
+<circle cx="259.7" cy="733.7" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="268.7" y="724.7" font-size="13" fill="#1f2328" text-anchor="start">4B 80.3</text>
+<circle cx="305.9" cy="780.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="314.9" y="771.9" font-size="13" fill="#1f2328" text-anchor="start">4B 69.2</text>
+<circle cx="353.1" cy="751.6" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="344.1" y="742.6" font-size="13" fill="#1f2328" text-anchor="end">4B 76.1</text>
+<circle cx="399.3" cy="737.1" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="390.3" y="728.1" font-size="13" fill="#1f2328" text-anchor="end">4B 79.5</text>
+<circle cx="420.9" cy="733.7" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="429.9" y="752.7" font-size="13" fill="#1f2328" text-anchor="start">4B 80.3</text>
+<circle cx="90.0" cy="657.2" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="170.1" cy="820.9" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<text x="161.1" y="839.9" font-size="13" fill="#1f2328" text-anchor="end">8B 59.8</text>
+<text x="850" y="634" font-size="20" font-weight="700" fill="#1f2328">상자 적중 (%)</text>
+<line x1="850" y1="990.0" x2="1510" y2="990.0" stroke="#e5e7eb"/><text x="842" y="995.0" font-size="14" fill="#6b7280" text-anchor="end">0</text>
+<line x1="850" y1="941.4" x2="1510" y2="941.4" stroke="#e5e7eb"/><text x="842" y="946.4" font-size="14" fill="#6b7280" text-anchor="end">10</text>
+<line x1="850" y1="892.9" x2="1510" y2="892.9" stroke="#e5e7eb"/><text x="842" y="897.9" font-size="14" fill="#6b7280" text-anchor="end">20</text>
+<line x1="850" y1="844.3" x2="1510" y2="844.3" stroke="#e5e7eb"/><text x="842" y="849.3" font-size="14" fill="#6b7280" text-anchor="end">30</text>
+<line x1="850" y1="795.7" x2="1510" y2="795.7" stroke="#e5e7eb"/><text x="842" y="800.7" font-size="14" fill="#6b7280" text-anchor="end">40</text>
+<line x1="850" y1="747.1" x2="1510" y2="747.1" stroke="#e5e7eb"/><text x="842" y="752.1" font-size="14" fill="#6b7280" text-anchor="end">50</text>
+<line x1="850" y1="698.6" x2="1510" y2="698.6" stroke="#e5e7eb"/><text x="842" y="703.6" font-size="14" fill="#6b7280" text-anchor="end">60</text>
+<line x1="850" y1="650.0" x2="1510" y2="650.0" stroke="#e5e7eb"/><text x="842" y="655.0" font-size="14" fill="#6b7280" text-anchor="end">70</text>
+<text x="850.0" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">학습 전</text>
+<text x="944.3" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">1사이클</text>
+<text x="1038.6" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">2사이클</text>
+<text x="1132.9" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">3사이클</text>
+<text x="1227.1" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">4사이클</text>
+<text x="1321.4" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">5사이클</text>
+<text x="1415.7" y="1012" font-size="14" fill="#6b7280" text-anchor="middle">6사이클</text>
+<line x1="1180.0" y1="650" x2="1180.0" y2="990" stroke="#c4c9d0" stroke-dasharray="3 4"/><text x="1174.0" y="982" font-size="12" fill="#6b7280" text-anchor="end">2B: PC</text><text x="1186.0" y="982" font-size="12" fill="#6b7280">2B: 엘리스</text>
+<text x="864.0" y="952.0" font-size="14" font-weight="700" fill="#f47230">4B 3.1</text>
+<text x="864.0" y="970.0" font-size="14" font-weight="700" fill="#00b894">8B 3.1</text>
+<text x="864.0" y="988.0" font-size="14" font-weight="700" fill="#257de0">2B 0.5</text>
+<line x1="850.0" y1="987.6" x2="944.3" y2="778.2" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="944.3" y1="778.2" x2="1038.6" y2="776.8" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="1038.6" y1="776.8" x2="1132.9" y2="775.8" stroke="#257de0" stroke-width="2.5" stroke-dasharray="7 6"/>
+<line x1="1132.9" y1="775.8" x2="1227.1" y2="778.2" stroke="#257de0" stroke-width="2.5"/>
+<line x1="1227.1" y1="778.2" x2="1295.0" y2="865.7" stroke="#257de0" stroke-width="2.5"/>
+<line x1="1295.0" y1="865.7" x2="1321.4" y2="780.7" stroke="#257de0" stroke-width="2.5"/>
+<line x1="850.0" y1="974.9" x2="967.9" y2="778.2" stroke="#f47230" stroke-width="2.5"/>
+<line x1="967.9" y1="778.2" x2="1019.7" y2="728.7" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1019.7" y1="728.7" x2="1065.9" y2="736.0" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1065.9" y1="736.0" x2="1113.1" y2="736.0" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1113.1" y1="736.0" x2="1159.3" y2="736.0" stroke="#f47230" stroke-width="2.5"/>
+<line x1="1159.3" y1="736.0" x2="1180.9" y2="718.5" stroke="#f47230" stroke-width="2.5"/>
+<line x1="850.0" y1="974.9" x2="930.1" y2="775.8" stroke="#00b894" stroke-width="2.5"/>
+<line x1="1132.9" y1="775.8" x2="1227.1" y2="758.3" stroke="#8e5bd9" stroke-width="2.5"/>
+<line x1="1159.3" y1="736.0" x2="1253.5" y2="691.3" stroke="#8c564b" stroke-width="2.5"/>
+<circle cx="1132.9" cy="775.8" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<circle cx="1227.1" cy="758.3" r="6" fill="#8e5bd9" stroke="#fff" stroke-width="2"/>
+<text x="1236.1" y="749.3" font-size="13" fill="#1f2328" text-anchor="start">2B 이어 47.7</text>
+<circle cx="1321.4" cy="765.6" r="6" fill="#d6336c" stroke="#fff" stroke-width="2"/>
+<text x="1330.4" y="784.6" font-size="13" fill="#1f2328" text-anchor="start">2B 합침 46.2</text>
+<circle cx="1159.3" cy="736.0" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<circle cx="1253.5" cy="691.3" r="6" fill="#8c564b" stroke="#fff" stroke-width="2"/>
+<text x="1262.5" y="682.3" font-size="13" fill="#1f2328" text-anchor="start">4B 이어 61.5</text>
+<circle cx="1368.6" cy="763.2" r="6" fill="#f783ac" stroke="#fff" stroke-width="2"/>
+<text x="1377.6" y="799.2" font-size="13" fill="#1f2328" text-anchor="start">P2 팔A 46.7</text>
+<circle cx="1368.6" cy="753.5" r="6" fill="#6c757d" stroke="#fff" stroke-width="2"/>
+<text x="1377.6" y="744.5" font-size="13" fill="#1f2328" text-anchor="start">P2 팔B 48.7</text>
+<circle cx="850.0" cy="987.6" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="944.3" cy="778.2" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="935.3" y="797.2" font-size="13" fill="#1f2328" text-anchor="end">2B 43.6(추정)</text>
+<circle cx="1038.6" cy="776.8" r="5.5" fill="#fff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1029.6" y="767.8" font-size="13" fill="#1f2328" text-anchor="end">2B 43.9(추정)</text>
+<circle cx="1132.9" cy="775.8" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1141.9" y="766.8" font-size="13" fill="#1f2328" text-anchor="start">2B 44.1</text>
+<circle cx="1227.1" cy="778.2" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1236.1" y="797.2" font-size="13" fill="#1f2328" text-anchor="start">2B 43.6</text>
+<circle cx="1295.0" cy="865.7" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1304.0" y="856.7" font-size="13" fill="#1f2328" text-anchor="start">2B 25.6</text>
+<circle cx="1321.4" cy="780.7" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1312.4" y="771.7" font-size="13" fill="#1f2328" text-anchor="end">2B 43.1</text>
+<circle cx="850.0" cy="974.9" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="967.9" cy="778.2" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="976.9" y="797.2" font-size="13" fill="#1f2328" text-anchor="start">4B 43.6</text>
+<circle cx="1019.7" cy="728.7" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1028.7" y="719.7" font-size="13" fill="#1f2328" text-anchor="start">4B 53.8</text>
+<circle cx="1065.9" cy="736.0" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1065.9" y="762.0" font-size="13" fill="#1f2328" text-anchor="middle">4B 52.3</text>
+<circle cx="1113.1" cy="736.0" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1113.1" y="705.0" font-size="13" fill="#1f2328" text-anchor="middle">4B 52.3</text>
+<circle cx="1159.3" cy="736.0" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1168.3" y="727.0" font-size="13" fill="#1f2328" text-anchor="start">4B 52.3</text>
+<circle cx="1180.9" cy="718.5" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="1180.9" y="704.5" font-size="13" fill="#1f2328" text-anchor="middle">4B 55.9</text>
+<circle cx="850.0" cy="974.9" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="930.1" cy="775.8" r="6" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<text x="921.1" y="766.8" font-size="13" fill="#1f2328" text-anchor="end">8B 44.1</text>
+<text x="60" y="1124" font-size="15" fill="#6b7280">※ 오른쪽 끝 '평균' = U5a와 U5b 가중치를 50:50으로 평균(추가 학습 없음, 가로 위치는 사이클이 아님). 4B 평균 76.2는 최종 모델(팀 도면 F1 79.8), 2B 평균 75.6은 미채택.</text>
+<text x="60" y="1148" font-size="15" fill="#6b7280">※ '4B U5b'(5.28, F1 73.6)와 '2B U5b'(5.75, F1 71.0) = 2차 학습. 둘 다 불합격이라 채택하지 않음. 같은 방식으로 잰 U5a s1290은 4B 77.9, 2B 72.6.</text>
+<text x="60" y="1172" font-size="15" fill="#6b7280">※ 갈색 '4B 이어' = 4B 3.28사이클(ep3638, F1 78.5)에서 기존 질문(힌트 없음)으로 build10 1사이클 학습(B4c10). F1 80.2로 4B 최고, 오진 28개, 합성 재현율 96.0.</text>
+<text x="60" y="1196" font-size="15" fill="#6b7280">※ 분홍 '2B 합침' = 두 2B를 섞은 모델을 압축해 build10 1사이클(B2m3r, 5) → build11a 1사이클(U5a, 6, F1 74.5). 갈색 5.28 = 4B U5a(F1 77.1, 같은 방식으로 다시 잰 B4c10은 78.3). 5.5 = P2 비교(팔A 76.1, 팔B 75.6).</text>
+<text x="60" y="1220" font-size="15" fill="#6b7280">※ 보라 '2B 이어' = PC run6(3사이클)에서 실제로 이어 학습한 엘리스 B2r6c(build10, 4사이클 지점으로 표시). 실제로 이어진 유일한 2B 갈래입니다.</text>
+<text x="60" y="1244" font-size="15" fill="#6b7280">※ 2B 4.72사이클(엘리스 2판 0.72 지점)은 학습률이 아직 높은 중간 지점이라 '결함 없음' 쪽으로 치우쳐 재현율이 낮고(35.9), 1사이클 끝(5)에서 회복한 것으로 추정.</text>
+<text x="60" y="1268" font-size="15" fill="#6b7280">※ 2B 1·2사이클은 PC 기록이 없어 추정(1 = 엘리스 B2r1 1사이클 값으로 대신, 2 = 1과 3의 중간값). 5사이클(엘리스 2판)은 실측.</text>
+<text x="60" y="1292" font-size="15" fill="#6b7280">※ 실제로 엘리스 1판·2판은 PC 3사이클 모델에서 이어 학습한 것이 아니라 학습 전 기본 모델에서 새로 시작했습니다. 차트는 학습량 비교를 위해 이어 붙인 것입니다.</text>
+<text x="60" y="1316" font-size="15" fill="#6b7280">※ 학습 전 8B 재현율 98.3은 거의 모든 조각을 결함으로 답한 결과(오진 374건). 2B 3사이클(run6)은 build6, 1판은 build9, 2판은 build10으로 자료가 서로 다릅니다.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMTViYjgzNi01ZDU5LTRmZjEtODJhZi02OWFjYjVlNzJlNjQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDYVay61907grcjPbtijGuIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxYTgwNDQ4OS01NGM5LTQwZmItYjRhYy1jNDM4YTUyM2I4OTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZW2vS8nzwNPkV/23eJl0vQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsebk4s/9XI0kp9l54q66Kn6mnSGXOo0pMWX4pQ21gJKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGTr4RHUEd71Zib3g7XV5doAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINQ2+yI+W/0GeEHXuVZ0xQfsZ/DNH5eQwnqHMVEPD8ZYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZhKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMxNWJiODM2LTVkNTktNGZmMS04MmFmLTY5YWNiNWU3MmU2NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU1NDRiYTVkLThjMWEtNDI1Zi05NDFkLTM1OGViNjliZTVhM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCx5uTiz/1cjSSn2XnirroqfqadIZc6jSkxZfilDbWAkqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggu9KRfVFqd1Yll1DvVNnQhp5OYtv1DF6W0F/YeXlNIAmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9xZVtypmCluKjFNY/A4L13h22N7qdxfuRYI3xPlEK0t0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCBaZMUBq5Tfk6N62kmoqssiLbU95wBIXEeX+0NHzxi5b9n1p5aIjrXCT4prVn2tvSugjmELEqfI6IaZtltvSzM=</c2pa:manifest></metadata></svg>

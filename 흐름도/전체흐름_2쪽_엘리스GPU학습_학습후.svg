@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1600" height="900" fill="#ffffff"/>
+<defs>
+<marker id="a_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fa8"/></marker>
+<marker id="a_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9631e"/></marker>
+<marker id="a_green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f9a58"/></marker>
+<marker id="a_purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a4fc0"/></marker>
+<marker id="a_amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a0a"/></marker>
+<marker id="a_navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243b6b"/></marker>
+<marker id="a_teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a8a"/></marker>
+</defs>
+<rect x="30" y="22" width="249.281" height="34" rx="17" fill="#243b6b" stroke="#243b6b" stroke-width="2"/>
+<text x="154.641" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">02 · 엘리스 GPU 학습 흐름 (실제)</text>
+<rect x="291.281" y="22" width="84.8438" height="34" rx="17" fill="#ffffff" stroke="#2f5fa8" stroke-width="2"/>
+<text x="333.703" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#2f5fa8">PC 준비</text>
+<rect x="388.125" y="22" width="107.188" height="34" rx="17" fill="#ffffff" stroke="#d9631e" stroke-width="2"/>
+<text x="441.719" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#d9631e">엘리스 점검</text>
+<rect x="507.312" y="22" width="80" height="34" rx="17" fill="#ffffff" stroke="#2f9a58" stroke-width="2"/>
+<text x="547.312" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#2f9a58">학습</text>
+<rect x="599.312" y="22" width="98.0625" height="34" rx="17" fill="#ffffff" stroke="#6a4fc0" stroke-width="2"/>
+<text x="648.344" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#6a4fc0">평가·비교</text>
+<rect x="709.375" y="22" width="80" height="34" rx="17" fill="#ffffff" stroke="#c98a0a" stroke-width="2"/>
+<text x="749.375" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#c98a0a">회수</text>
+<rect x="801.375" y="22" width="117.141" height="34" rx="17" fill="#ffffff" stroke="#1f8a8a" stroke-width="2"/>
+<text x="859.945" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#1f8a8a">End-to-End</text>
+<text x="30" y="110" font-size="36" font-weight="800" fill="#1d2b4a">엘리스 GPU 학습(실제): 거친 단계와 실측 결과</text>
+<rect x="30" y="135" width="480" height="268" rx="12" fill="#eaf1fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="44" y="161" font-size="18" font-weight="800" fill="#2f5fa8">PC 준비</text>
+<text x="117.031" y="161" font-size="13" fill="#6b7280">학원 PC · Windows</text>
+<rect x="44" y="175" width="221" height="62" rx="8" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/>
+<rect x="50" y="181" width="28" height="20" rx="4" fill="#2f5fa8"/>
+<text x="64" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">01</text>
+<text x="84" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">build8 train</text>
+<text x="54" y="215" font-size="13" fill="#444">학습 자료 11,000조각</text>
+<rect x="275" y="175" width="221" height="62" rx="8" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/>
+<rect x="281" y="181" width="28" height="20" rx="4" fill="#2f5fa8"/>
+<text x="295" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">02</text>
+<text x="315" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">val_clean</text>
+<text x="285" y="215" font-size="13" fill="#444">검증 507조각</text>
+<text x="285" y="230" font-size="13" fill="#444">사람 눈으로 재검수한 라벨</text>
+<rect x="44" y="247" width="221" height="62" rx="8" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/>
+<rect x="50" y="253" width="28" height="20" rx="4" fill="#2f5fa8"/>
+<text x="64" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">03</text>
+<text x="84" y="269" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">val_synth5</text>
+<text x="54" y="287" font-size="13" fill="#444">합성 결함 검증 자료</text>
+<text x="54" y="302" font-size="13" fill="#444">(합성 재현율 측정)</text>
+<rect x="275" y="247" width="221" height="62" rx="8" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/>
+<rect x="281" y="253" width="28" height="20" rx="4" fill="#2f5fa8"/>
+<text x="295" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">04</text>
+<text x="315" y="269" font-size="14" font-weight="700" fill="#1d2b4a">자료 묶기</text>
+<text x="285" y="287" font-size="13" fill="#444">조각 31개 + sha256 목록</text>
+<rect x="44" y="319" width="221" height="62" rx="8" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/>
+<rect x="50" y="325" width="28" height="20" rx="4" fill="#2f5fa8"/>
+<text x="64" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">05</text>
+<text x="84" y="341" font-size="14" font-weight="700" fill="#1d2b4a">PC 2B 기준</text>
+<text x="54" y="359" font-size="13" fill="#444">RTX 3060 학습 run3~run6</text>
+<text x="54" y="374" font-size="13" fill="#444">(비교 기준)</text>
+<rect x="540" y="135" width="500" height="268" rx="12" fill="#fdf0e6" stroke="#d9631e" stroke-width="2.5"/>
+<text x="554" y="161" font-size="18" font-weight="800" fill="#d9631e">엘리스 점검</text>
+<text x="653.859" y="161" font-size="13" fill="#6b7280">Jupyter 터미널 · 실제 거친 순서</text>
+<rect x="554" y="175" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="560" y="181" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="574" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">06</text>
+<text x="594" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">G-NAHP-160</text>
+<text x="564" y="215" font-size="13" fill="#444">A100 80GB ×2</text>
+<text x="564" y="230" font-size="13" fill="#444">CPU 32 · RAM 412GB</text>
+<rect x="795" y="175" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="801" y="181" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="815" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">07</text>
+<text x="835" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">kitcheck</text>
+<text x="805" y="215" font-size="13" fill="#444">4,295/4,295 파일 일치</text>
+<text x="805" y="230" font-size="13" fill="#444">자료5 그림 8,378장</text>
+<rect x="554" y="247" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="560" y="253" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="574" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">08</text>
+<text x="594" y="269" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">Python 3.12 venv</text>
+<text x="564" y="287" font-size="13" fill="#444">3.10: transformers 5.27.1 실패</text>
+<text x="564" y="302" font-size="13" fill="#444">→ uv로 3.12.16 새로 만듦</text>
+<rect x="795" y="247" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="801" y="253" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="815" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">09</text>
+<text x="835" y="269" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">torch 2.11.0</text>
+<text x="805" y="287" font-size="13" fill="#444">CUDA 12.8 설치</text>
+<rect x="554" y="319" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="560" y="325" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="574" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">10</text>
+<text x="594" y="341" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">smoke 1~8</text>
+<text x="564" y="359" font-size="13" fill="#444">1~3 통과 · 7 실패(venv 미활성)</text>
+<text x="564" y="374" font-size="13" fill="#444">→ venv 켜고 7 통과 · 8 통과</text>
+<rect x="795" y="319" width="231" height="62" rx="8" fill="#fff" stroke="#d9631e" stroke-width="1.5"/>
+<rect x="801" y="325" width="28" height="20" rx="4" fill="#d9631e"/>
+<text x="815" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">11</text>
+<text x="835" y="341" font-size="14" font-weight="700" fill="#1d2b4a">모델 받기</text>
+<text x="805" y="359" font-size="13" fill="#444">Hugging Face Qwen3-VL</text>
+<text x="805" y="374" font-size="13" fill="#444">4B 8.9GB · 8B 17.5GB</text>
+<rect x="1070" y="135" width="500" height="268" rx="12" fill="#e8f6ee" stroke="#2f9a58" stroke-width="2.5"/>
+<text x="1084" y="161" font-size="18" font-weight="800" fill="#2f9a58">학습 (1차)</text>
+<text x="1174" y="161" font-size="13" fill="#6b7280">GPU 2장 동시 · LoRA</text>
+<rect x="1084" y="175" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1090" y="181" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1104" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12</text>
+<text x="1124" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">calib 4B</text>
+<text x="1094" y="215" font-size="13" fill="#444">배치4 · 2.468 표본/초</text>
+<text x="1094" y="230" font-size="13" fill="#444">VRAM 50.1GB</text>
+<rect x="1325" y="175" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1331" y="181" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1345" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">13</text>
+<text x="1365" y="197" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">calib 8B</text>
+<text x="1335" y="215" font-size="13" fill="#444">배치2 · 1.675 표본/초</text>
+<text x="1335" y="230" font-size="13" fill="#444">VRAM 44.1GB</text>
+<rect x="1084" y="247" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1090" y="253" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1104" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">14</text>
+<text x="1124" y="269" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">B4 (4B) GPU0</text>
+<text x="1094" y="287" font-size="13" fill="#444">1,713스텝 · 약 1시간 25분</text>
+<text x="1094" y="302" font-size="13" fill="#444">약 1.25사이클</text>
+<rect x="1325" y="247" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1331" y="253" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1345" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">15</text>
+<text x="1365" y="269" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">B8 (8B) GPU1</text>
+<text x="1335" y="287" font-size="13" fill="#444">1,163스텝 · 1시간 17분</text>
+<text x="1335" y="302" font-size="13" fill="#444">약 0.85사이클</text>
+<rect x="1084" y="319" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1090" y="325" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1104" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">16</text>
+<text x="1124" y="341" font-size="14" font-weight="700" fill="#1d2b4a">작업 줄 queue</text>
+<text x="1094" y="359" font-size="13" fill="#444">유효 배치 8 · KINDS_CAPPED 수정</text>
+<text x="1094" y="374" font-size="13" fill="#444">붙여넣기 오류 → bracketed-paste 끔</text>
+<rect x="1325" y="319" width="231" height="62" rx="8" fill="#fff" stroke="#2f9a58" stroke-width="1.5"/>
+<rect x="1331" y="325" width="28" height="20" rx="4" fill="#2f9a58"/>
+<text x="1345" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">17</text>
+<text x="1365" y="341" font-size="14" font-weight="700" fill="#1d2b4a">이어 학습</text>
+<text x="1335" y="359" font-size="13" fill="#444">B4c 완료 · B8c 중단</text>
+<text x="1335" y="374" font-size="13" fill="#444">→ 12-22 본 학습 U5a·U5b</text>
+<rect x="30" y="425" width="900" height="268" rx="12" fill="#f0ecfb" stroke="#6a4fc0" stroke-width="2.5"/>
+<text x="44" y="451" font-size="18" font-weight="800" fill="#6a4fc0">평가·비교</text>
+<text x="132.906" y="451" font-size="13" fill="#6b7280">val_clean 507조각 · 같은 자료로 측정</text>
+<rect x="44" y="465" width="872" height="134" rx="8" fill="#fff" stroke="#6a4fc0" stroke-width="1.5"/>
+<rect x="50" y="471" width="28" height="20" rx="4" fill="#6a4fc0"/>
+<text x="64" y="486" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">18</text>
+<text x="86" y="486" font-size="14" font-weight="700" fill="#1d2b4a">모델</text>
+<text x="236" y="486" font-size="14" font-weight="700" fill="#1d2b4a">학습 자료 · 사이클</text>
+<text x="492" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b4a">정밀도</text>
+<text x="584" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b4a">재현율</text>
+<text x="676" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b4a">F1</text>
+<text x="772" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b4a">상자 적중</text>
+<text x="872" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b4a">합성 재현</text>
+<line x1="52" y1="497" x2="908" y2="497" stroke="#d6cff0" stroke-width="1.5"/>
+<text x="86" y="523" font-size="14" font-weight="700" fill="#1d2b4a">2B (run6)</text>
+<text x="236" y="523" font-size="13" fill="#444">build6 · 3사이클</text>
+<text x="492" y="523" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">87.8%</text>
+<text x="584" y="523" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">61.5%</text>
+<text x="676" y="523" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">72.4%</text>
+<text x="772" y="523" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">44.1%</text>
+<text x="872" y="523" text-anchor="middle" font-size="14" fill="#333">-</text>
+<rect x="52" y="533" width="856" height="28" rx="4" fill="#f7f5fd"/>
+<text x="86" y="553" font-size="14" font-weight="700" fill="#1d2b4a">4B (B4)</text>
+<text x="236" y="553" font-size="13" fill="#444">build8 · 약 1.25사이클</text>
+<text x="492" y="553" text-anchor="middle" font-size="14" fill="#333">80.7%</text>
+<text x="584" y="553" text-anchor="middle" font-size="14" fill="#333">57.3%</text>
+<text x="676" y="553" text-anchor="middle" font-size="14" fill="#333">67.0%</text>
+<text x="772" y="553" text-anchor="middle" font-size="14" fill="#333">43.6%</text>
+<text x="872" y="553" text-anchor="middle" font-size="14" fill="#333">87.3%</text>
+<text x="86" y="583" font-size="14" font-weight="700" fill="#1d2b4a">8B (B8)</text>
+<text x="236" y="583" font-size="13" fill="#444">build8 · 약 0.85사이클</text>
+<text x="492" y="583" text-anchor="middle" font-size="14" fill="#333">80.5%</text>
+<text x="584" y="583" text-anchor="middle" font-size="14" fill="#333">59.8%</text>
+<text x="676" y="583" text-anchor="middle" font-size="14" fill="#333">68.6%</text>
+<text x="772" y="583" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">44.1%</text>
+<text x="872" y="583" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">90.7%</text>
+<text x="48" y="627" font-size="13" font-weight="700" fill="#c0392b">⚠ 같은 사이클 비교 아님: 학습 사이클·자료가 서로 달라 모델 크기 효과를 단정할 수 없음</text>
+<text x="48" y="649" font-size="13" fill="#555">굵은 글자 = 열에서 가장 높은 값 · '-' = 측정 없음 · 합성 재현은 val_synth5</text>
+<text x="48" y="671" font-size="13" fill="#555">최종 시험(12-22, 팀 도면 결함 72개) F1: 4B 39.8 → 78.5%(U5a·U5b 평균) · 2B 37.7 → 86.0%(U5a)</text>
+<rect x="950" y="425" width="620" height="268" rx="12" fill="#fdf5e0" stroke="#c98a0a" stroke-width="2.5"/>
+<text x="964" y="451" font-size="18" font-weight="800" fill="#c98a0a">회수·시간 비교</text>
+<text x="1091.08" y="451" font-size="13" fill="#6b7280">PC 로 내려받기</text>
+<rect x="964" y="465" width="291" height="62" rx="8" fill="#fff" stroke="#c98a0a" stroke-width="1.5"/>
+<rect x="970" y="471" width="28" height="20" rx="4" fill="#c98a0a"/>
+<text x="984" y="486" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">19</text>
+<text x="1004" y="487" font-size="14" font-weight="700" fill="#1d2b4a">outbox 조각</text>
+<text x="974" y="505" font-size="13" fill="#444">결과 조각 + SHA256SUMS</text>
+<rect x="1265" y="465" width="291" height="62" rx="8" fill="#fff" stroke="#c98a0a" stroke-width="1.5"/>
+<rect x="1271" y="471" width="28" height="20" rx="4" fill="#c98a0a"/>
+<text x="1285" y="486" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">20</text>
+<text x="1305" y="487" font-size="14" font-weight="700" fill="#1d2b4a">PC 합치기·확인</text>
+<text x="1275" y="505" font-size="13" fill="#444">확인 결과: 전부 일치</text>
+<rect x="964" y="537" width="592" height="144" rx="8" fill="#fff" stroke="#c98a0a" stroke-width="1.5"/>
+<text x="974" y="556" font-size="14" font-weight="700" fill="#1d2b4a">학습 시간 비교 (시간·스텝 실측 / 표본/초는 계산값)</text>
+<text x="974" y="577" font-size="13" font-weight="700" fill="#6b7280">장비 · 모델</text>
+<text x="1196" y="577" font-size="13" font-weight="700" fill="#6b7280">스텝</text>
+<text x="1276" y="577" font-size="13" font-weight="700" fill="#6b7280">학습 시간</text>
+<text x="1406" y="577" font-size="13" font-weight="700" fill="#6b7280">표본/초</text>
+<text x="974" y="599" font-size="13" font-weight="700" fill="#333">PC RTX 3060 · 2B (run4)</text>
+<text x="1196" y="599" font-size="13" fill="#333">2,139</text>
+<text x="1276" y="599" font-size="13" fill="#333">4시간 55분</text>
+<text x="1406" y="599" font-size="13" font-weight="700" fill="#333">약 0.97</text>
+<text x="974" y="620" font-size="13" font-weight="700" fill="#333">엘리스 A100 · 4B (B4)</text>
+<text x="1196" y="620" font-size="13" fill="#333">1,713</text>
+<text x="1276" y="620" font-size="13" fill="#333">약 1시간 25분</text>
+<text x="1406" y="620" font-size="13" font-weight="700" fill="#2f9a58">약 2.7</text>
+<text x="974" y="641" font-size="13" font-weight="700" fill="#333">엘리스 A100 · 8B (B8)</text>
+<text x="1196" y="641" font-size="13" fill="#333">1,163</text>
+<text x="1276" y="641" font-size="13" fill="#333">1시간 17분</text>
+<text x="1406" y="641" font-size="13" font-weight="700" fill="#2f9a58">약 2.0</text>
+<text x="974" y="671" font-size="13" fill="#8a8f99">표본/초 = 스텝 × 8 ÷ 시간 · 모델 크기·자료가 달라 단순 비교 아님</text>
+<rect x="30" y="708" width="1540" height="110" rx="12" fill="#e9edf6" stroke="#243b6b" stroke-width="2.5"/>
+<text x="44" y="734" font-size="18" font-weight="800" fill="#243b6b">이어 학습 · 같은 사이클 평가</text>
+<text x="272.172" y="734" font-size="13" fill="#6b7280">4B 이어 학습(build9 사이클 기준) · 8B는 12-21 13:12에 내리고 2B로 교체</text>
+<rect x="44" y="748" width="294.4" height="62" rx="8" fill="#fff" stroke="#243b6b" stroke-width="1.5"/>
+<rect x="50" y="754" width="35.9062" height="20" rx="4" fill="#243b6b"/>
+<text x="67.9531" y="769" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">완료</text>
+<text x="91.9062" y="770" font-size="14" font-weight="700" fill="#1d2b4a">이어 학습</text>
+<text x="54" y="788" font-size="13" fill="#444">4B B4c · 4,113스텝 완료 · 3.05 표본/초</text>
+<text x="54" y="803" font-size="13" fill="#444">8B B8c · 중단 · GPU를 2B에 배정</text>
+<rect x="348.4" y="748" width="294.4" height="62" rx="8" fill="#fff" stroke="#243b6b" stroke-width="1.5"/>
+<rect x="354.4" y="754" width="31.5625" height="20" rx="4" fill="#243b6b"/>
+<text x="370.181" y="769" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">0.5</text>
+<text x="391.962" y="770" font-size="14" font-weight="700" fill="#1d2b4a">0.5사이클 체크포인트</text>
+<text x="358.4" y="788" font-size="13" fill="#444">4B: F1 71.5%</text>
+<text x="358.4" y="803" font-size="13" fill="#444">8B (B8ce): 중단</text>
+<rect x="652.8" y="748" width="294.4" height="62" rx="8" fill="#fff" stroke="#243b6b" stroke-width="1.5"/>
+<rect x="658.8" y="754" width="28" height="20" rx="4" fill="#243b6b"/>
+<text x="672.8" y="769" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+<text x="692.8" y="770" font-size="14" font-weight="700" fill="#1d2b4a">1사이클 체크포인트</text>
+<text x="662.8" y="788" font-size="13" fill="#444">4B: F1 78.3%</text>
+<text x="662.8" y="803" font-size="13" fill="#444">8B (B8ce): 중단</text>
+<rect x="957.2" y="748" width="294.4" height="62" rx="8" fill="#fff" stroke="#243b6b" stroke-width="1.5"/>
+<rect x="963.2" y="754" width="31.5625" height="20" rx="4" fill="#243b6b"/>
+<text x="978.981" y="769" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1.5</text>
+<text x="1000.76" y="770" font-size="14" font-weight="700" fill="#1d2b4a">1.5사이클 체크포인트</text>
+<text x="967.2" y="788" font-size="13" fill="#444">4B: F1 74.5%</text>
+<text x="967.2" y="803" font-size="13" fill="#444">8B (B8ce): 중단</text>
+<rect x="1261.6" y="748" width="294.4" height="62" rx="8" fill="#fff" stroke="#243b6b" stroke-width="1.5"/>
+<rect x="1267.6" y="754" width="28" height="20" rx="4" fill="#243b6b"/>
+<text x="1281.6" y="769" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+<text x="1301.6" y="770" font-size="14" font-weight="700" fill="#1d2b4a">2사이클 체크포인트</text>
+<text x="1271.6" y="788" font-size="13" fill="#444">4B: F1 78.5%</text>
+<text x="1271.6" y="803" font-size="13" fill="#444">8B (B8ce): 중단</text>
+<path d="M510,270 L540,270" stroke="#2f5fa8" stroke-width="2.4" fill="none" marker-end="url(#a_blue)"/>
+<path d="M1040,270 L1070,270" stroke="#d9631e" stroke-width="2.4" fill="none" marker-end="url(#a_orange)"/>
+<path d="M1110,403 L1110,414 L700,414 L700,425" stroke="#2f9a58" stroke-width="2.4" fill="none" marker-end="url(#a_green)"/>
+<path d="M930,560 L950,560" stroke="#6a4fc0" stroke-width="2.4" fill="none" marker-end="url(#a_purple)"/>
+<path d="M380,693 L380,708" stroke="#6a4fc0" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#a_purple)"/>
+<path d="M1320,403 L1320,425" stroke="#2f9a58" stroke-width="2.4" fill="none" marker-end="url(#a_green)"/>
+<path d="M1160,693 L1160,708" stroke="#c98a0a" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#a_amber)"/>
+<rect x="30" y="838" width="1540" height="32" rx="8" fill="#f6f7fa" stroke="#d6dae3" stroke-width="1"/>
+<path d="M44,854 L78,854" stroke="#243b6b" stroke-width="2.4" marker-end="url(#a_navy)"/>
+<text x="86" y="859" font-size="13" fill="#333">파일·데이터 흐름</text>
+<path d="M220.609,854 L254.609,854" stroke="#c98a0a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#a_amber)"/>
+<text x="262.609" y="859" font-size="13" fill="#333">시간 순서 (이어 학습)</text>
+<text x="434.203" y="859" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4fc0">※</text>
+<text x="459.203" y="859" font-size="13" fill="#333">실측 값 그대로 · 계산값은 '약'·'계산값' · 8B 이어 학습은 '중단'</text>
+<text x="30" y="888" font-size="13" fill="#4b5d86">AX 첨단 CATIA 반도체 장비 자동화 프로그램 · 엘리스 GPU 실제 학습 기록 기준 (2026-12-22)</text>
+<text x="1570" y="888" text-anchor="end" font-size="13" fill="#4b5d86">2 / 2</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkOTMwNDE2Mi1mZjI4LTRiNmMtODUwZi1jNmExMWI2YzRlOGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNLMYLWrTPRIxIvtzDxX3ZkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjZDFiNWU0Yi0xY2E4LTQyZDUtOWM3OC05NWNmMTdjOTg0N2NscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoVT0e9nX/i43lggfLp7LwRAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXyYkmTStLpMMkzkepveq0kDnTohukjERofMkg/pMhomkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMmObyckXywq1Hknja8M3IEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIO78oHQhrLoEuNdRyLkqmhZ3vjPmQRehOhiuZmBV6oAOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWKwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ5MzA0MTYyLWZmMjgtNGI2Yy04NTBmLWM2YTExYjZjNGU4YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMyODk0NjFjLWRkODQtNGI4OC1hNWZiLTEyZTg0MGU4NmMyNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBfJiSZNK0ukwyTOR6m96rSQOdOiG6SMRGh8ySD+kyGiaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZCo9a3XgdHmlKc7InrUrvvmyQQGIoOnCveBXW4SEaF2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkLQQcSnIx4asELEBtL/0N7MY2TwB+17siwSJrRd5fHV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDFLZ3eWMO2WjHJds4ifRWhLlGLyzCpl9ev3YaJcswpMvFo8ucmbnbXnPUTCn2MomL+GeSx/uL6xka914iRdmJU=</c2pa:manifest></metadata></svg>
