@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">점수를 올린 것은 반복이 아니라 새로운 종류의 자료였다</text>
 <text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">왼쪽과 오른쪽은 시험 자료와 재는 방법이 달라 숫자끼리 직접 비교하지 않고, 오른 폭의 차이만 본다</text>
 <text x="60.0" y="160.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">같은 자료로 더 반복했을 때 (4B)</text>
-<text x="60.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">일반 도면 F1 (val_clean)</text>
+<text x="60.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">일반 도면 점수(F1, %) · 검증용 507조각</text>
 <line x1="110.0" y1="590.0" x2="720.0" y2="590.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="100.0" y="596.0" font-size="16" fill="#5b6470" text-anchor="end">0</text>
 <line x1="110.0" y1="514.0" x2="720.0" y2="514.0" stroke="#e5e7eb" stroke-width="1"/>
@@ -29,11 +29,11 @@
 <circle cx="663.1" cy="299.7" r="8" fill="#f47230" stroke="#fff" stroke-width="2.5"/>
 <text x="663.1" y="281.7" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="700">76.4</text>
 <text x="663.1" y="618.0" font-size="17" fill="#5b6470" text-anchor="middle">2.26</text>
-<text x="415.0" y="646.0" font-size="17" fill="#5b6470" text-anchor="middle">같은 자료(build9)를 본 사이클 수</text>
+<text x="415.0" y="646.0" font-size="17" fill="#5b6470" text-anchor="middle">같은 자료를 본 사이클 수</text>
 <rect x="60.0" y="672.0" width="660.0" height="56.0" rx="8" fill="#f3f5f8" stroke="none" stroke-width="0"/>
 <text x="390.0" y="708.0" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">약 1사이클을 더 돌려도 +0.2점</text>
 <text x="840.0" y="160.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">본 적 없던 팀 도면을 자료에 넣었을 때</text>
-<text x="840.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">팀 도면 위치 F1 (val_cad2)</text>
+<text x="840.0" y="188.0" font-size="16" fill="#5b6470" text-anchor="start">팀 도면 종합 점수(위치 F1, %) · 모델을 고를 때 쓴 690조각</text>
 <line x1="890.0" y1="590.0" x2="1540.0" y2="590.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="880.0" y="596.0" font-size="16" fill="#5b6470" text-anchor="end">0</text>
 <line x1="890.0" y1="514.0" x2="1540.0" y2="514.0" stroke="#e5e7eb" stroke-width="1"/>

@@ -17,6 +17,6 @@
 <path d="M330 460h510.6q4 0 4 4v50q0 4 -4 4h-510.6z" fill="#00a383"/>
 <text x="860.6" y="499.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">1시간 23분</text>
 <line x1="330.0" y1="145.0" x2="330.0" y2="535.0" stroke="#9aa1ab" stroke-width="2"/>
-<text x="60.0" y="610.0" font-size="21" fill="#1f2328" text-anchor="start">같은 2B끼리 견주면 엘리스가 약 3.8배 빨랐다. PC에서는 학습하지 못한 4B와 8B도 PC의 2B보다 빨리 배웠다.</text>
+<text x="60.0" y="610.0" font-size="21" fill="#1f2328" text-anchor="start">같은 2B끼리 비교하면 엘리스가 약 3.8배 빨랐다. PC에서는 학습하지 못한 4B와 8B도 PC의 2B보다 빨리 배웠다.</text>
 <text x="60.0" y="646.0" font-size="21" fill="#1f2328" text-anchor="start">엘리스에는 GPU가 2장 있어 두 모델을 동시에 학습했다. 이 그림은 GPU 1장 기준이다.</text>
-<text x="60.0" y="700.0" font-size="18" fill="#5b6470" text-anchor="start">학습 설정이 서로 달라 GPU 성능만 견준 값은 아니다.</text></svg>
+<text x="60.0" y="700.0" font-size="18" fill="#5b6470" text-anchor="start">학습 설정이 서로 달라 GPU 성능만 비교한 값은 아니다.</text></svg>

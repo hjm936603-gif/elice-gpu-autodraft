@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">팀 도면을 배우기 전과 후: 헛경보는 거의 없어지고, 찾아내는 비율은 비슷하다</text>
-<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">봉인해 둔 팀 도면 시험(144조각, 실제 결함 72개)을 마지막에 한 번만 채점한 결과</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">팀 도면을 배우기 전과 후: 오경보는 거의 없어지고, 찾아내는 비율은 비슷하다</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">최종 시험(마지막까지 열지 않은 팀 도면 144조각, 실제 결함 72개) 점수</text>
 <text x="60.0" y="172.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">종합 점수 (위치 F1)</text>
 <text x="60.0" y="202.0" font-size="16" fill="#5b6470" text-anchor="start">높을수록 좋음</text>
 <text x="60.0" y="288.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">4B</text>
@@ -19,7 +19,7 @@
 <line x1="142.0" y1="226.0" x2="142.0" y2="458.0" stroke="#9aa1ab" stroke-width="1"/>
 <rect x="60.0" y="500.0" width="450.0" height="56.0" rx="8" fill="#f3f5f8" stroke="none" stroke-width="0"/>
 <text x="285.0" y="536.0" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="700">크게 올랐다</text>
-<text x="570.0" y="172.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">헛경보 비율</text>
+<text x="570.0" y="172.0" font-size="25" fill="#1f2328" text-anchor="start" font-weight="700">오경보율</text>
 <text x="570.0" y="202.0" font-size="16" fill="#5b6470" text-anchor="start">정상 조각을 결함이라고 한 비율, 낮을수록 좋음</text>
 <text x="570.0" y="288.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">4B</text>
 <text x="642.0" y="263.0" font-size="18" fill="#5b6470" text-anchor="end">전</text>
@@ -57,6 +57,6 @@
 <line x1="1162.0" y1="226.0" x2="1162.0" y2="458.0" stroke="#9aa1ab" stroke-width="1"/>
 <rect x="1080.0" y="500.0" width="450.0" height="56.0" rx="8" fill="#f3f5f8" stroke="none" stroke-width="0"/>
 <text x="1305.0" y="536.0" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="700">뚜렷한 차이가 없다</text>
-<text x="60.0" y="622.0" font-size="18" fill="#5b6470" text-anchor="start">전 = 팀 도면을 배우기 전 모델(4B B4c10, 2B B2m3r) · 후 = 프로그램에 넣은 최종 모델(4B 평균 모델, 2B U5a)</text>
-<text x="60.0" y="654.0" font-size="18" fill="#5b6470" text-anchor="start">시험에 쓴 부품이 9종뿐이라 점수에는 오차가 있다. 95% 신뢰구간은 최종 4B 70.1~88.1%, 최종 2B 79.9~92.7%다(위치 F1).</text>
+<text x="60.0" y="622.0" font-size="18" fill="#5b6470" text-anchor="start">전 = 엘리스에서 일반 도면까지만 배운 중간 모델 · 후 = 팀 도면까지 배워 프로그램에 넣은 최종 모델</text>
+<text x="60.0" y="654.0" font-size="18" fill="#5b6470" text-anchor="start">시험에 쓴 부품이 9종뿐이라 점수에는 오차가 있다. 95% 신뢰구간은 최종 4B 70.1~88.1%, 최종 2B 79.9~92.7%다(종합 점수).</text>
 <text x="60.0" y="686.0" font-size="18" fill="#5b6470" text-anchor="start">이 시험만으로 4B와 2B 중 어느 쪽이 더 나은지는 단정할 수 없다.</text></svg>

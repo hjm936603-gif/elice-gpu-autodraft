@@ -157,7 +157,7 @@
 <text x="274" y="630" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">22</text>
 <text x="294" y="631" font-size="14" font-weight="700" font-family="Consolas,'D2Coding','Noto Sans Mono CJK KR',monospace" fill="#1d2b4a">defect_labels.py</text>
 <text x="264" y="649" font-size="13" fill="#444">learning · 결함 코드</text>
-<text x="264" y="664" font-size="13" fill="#444">(LINE_THRU_TEXT 등)</text>
+<text x="264" y="664" font-size="13" fill="#444">(선이 글자를 지나감 등)</text>
 <rect x="468" y="465" width="548" height="62" rx="8" fill="#f7f4ff" stroke="#6a4fc0" stroke-width="3"/>
 <rect x="474" y="471" width="30" height="20" rx="4" fill="#c98a0a"/>
 <text x="489" y="486" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">AI</text>

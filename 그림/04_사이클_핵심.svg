@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">학습을 거듭할수록 일반 도면 점수가 어떻게 바뀌었나</text>
-<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">일반 도면 F1 (val_clean 507조각) · 갈래마다 대표 지점만 골랐다. 전체 지점은 상세 차트에 있다</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">일반 도면 점수(F1, %) · 검증용 507조각 · 갈래마다 대표 지점만 골랐다. 전체 지점은 상세 차트에 있다</text>
 <line x1="110.0" y1="600.0" x2="1290.0" y2="600.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="100.0" y="606.0" font-size="16" fill="#5b6470" text-anchor="end">20</text>
 <line x1="110.0" y1="535.7" x2="1290.0" y2="535.7" stroke="#e5e7eb" stroke-width="1"/>

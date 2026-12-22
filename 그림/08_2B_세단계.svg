@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="765" viewBox="0 0 1600 765" font-family="Noto Sans CJK KR, sans-serif"><rect x="0.0" y="0.0" width="1600.0" height="765.0" rx="0" fill="#fff" stroke="none" stroke-width="0"/><text x="60.0" y="62.0" font-size="34" fill="#1f2328" text-anchor="start" font-weight="700">같은 2B 모델의 세 단계: 일반 도면 시험</text>
-<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">일반 도면 시험지(val_clean 507조각, 결함 195개)로 채점 · 가운데 모델은 팀 PC에서 잰 값</text>
+<text x="60.0" y="100.0" font-size="19" fill="#5b6470" text-anchor="start">일반 도면 검증용 507조각(결함 195개)으로 채점 · 가운데 모델은 팀 PC에서 잰 값</text>
 <text x="60.0" y="220.0" font-size="26" fill="#1f2328" text-anchor="start" font-weight="700">F1</text>
 <text x="60.0" y="250.0" font-size="18" fill="#5b6470" text-anchor="start">정밀도와 재현율을 합친 점수</text>
 <line x1="60.0" y1="570.0" x2="380.0" y2="570.0" stroke="#9aa1ab" stroke-width="2"/>
@@ -37,11 +37,11 @@
 <path d="M1415 570v-132.4q0 -4.0 4 -4.0h76q4 0 4 4.0v132.4z" fill="#257de0"/>
 <text x="1457.0" y="423.6" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="700">48.7</text>
 <rect x="60.0" y="136.0" width="22.0" height="22.0" rx="4" fill="#aeb5bf" stroke="none" stroke-width="0"/>
-<text x="92.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">학습 안 한 2B</text>
+<text x="92.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">학습 전 2B</text>
 <rect x="280.0" y="136.0" width="22.0" height="22.0" rx="4" fill="#8fbdf0" stroke="none" stroke-width="0"/>
-<text x="312.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">엘리스 전: 팀 PC에서 학습한 2B</text>
+<text x="312.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">PC 학습: 팀 PC에서 배운 2B</text>
 <rect x="660.0" y="136.0" width="22.0" height="22.0" rx="4" fill="#257de0" stroke="none" stroke-width="0"/>
-<text x="692.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">엘리스 후: 최종 2B</text>
+<text x="692.0" y="154.0" font-size="20" fill="#1f2328" text-anchor="start">최종: 엘리스에서 더 배운 2B</text>
 <text x="60.0" y="630.0" font-size="21" fill="#1f2328" text-anchor="start">학습하지 않은 모델은 거의 쓸 수 없었고, PC 학습만으로도 일반 도면 점수는 크게 올랐다.</text>
 <text x="60.0" y="664.0" font-size="21" fill="#1f2328" text-anchor="start">엘리스에서 더 학습한 뒤 일반 도면 F1은 거의 그대로다. 정밀도는 내려가고 재현율과 위치 적중은 조금 올랐다.</text>
-<text x="60.0" y="712.0" font-size="18" fill="#5b6470" text-anchor="start">PC 학습 모델을 엘리스에서 다시 재면 F1 69.8이다(PC는 4bit, 엘리스는 bf16으로 계산).</text></svg>
+<text x="60.0" y="712.0" font-size="18" fill="#5b6470" text-anchor="start">PC 학습 모델을 엘리스에서 다시 재면 F1 69.8이다(두 곳의 계산 정밀도 설정이 다르다).</text></svg>
