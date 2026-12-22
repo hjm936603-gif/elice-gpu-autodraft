@@ -219,7 +219,7 @@ def page1(d):
         s.text(px + pw - 10, y + 14, "%+.1f%%p" % diff, 13, C["green"] if better else "#c0392b", True,
                anchor="end")
     s.text(px + 10, py + ph - 9, "※ " + ef["pending"], 13, "#8a8f99")
-    fit("※ " + ef["pending"], 13, False, pw - 20, "측정 전")
+    fit("※ " + ef["pending"], 13, False, pw - 20, "측정 안 함")
 
     lr = S["learn"]
     section(s, 1050, 425, 520, 268, "amber", lr["title"], lr["sub"])
